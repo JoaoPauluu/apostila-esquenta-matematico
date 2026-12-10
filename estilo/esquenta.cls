@@ -243,7 +243,7 @@
           minimum width=2.4cm,minimum height=2.4cm,text=white,
           font=\sffamily\bfseries\fontsize{54}{54}\selectfont] (n) at (0,0) {\thechapter};
     \node[anchor=north west,text=corRotulo,font=\sffamily\bfseries\small]
-      (l) at ($(n.north east)+(0.55,-0.05)$) {\MakeUppercase{\chaptername}\ \thechapter};
+      (l) at ($(n.north east)+(0.55,-0.05)$) {\MakeUppercase{\@chapapp}\ \thechapter};
     \node[anchor=north west,text width=\esq@largtitulo,align=left,inner xsep=0pt,
           text=primaria,font=\sffamily\bfseries\fontsize{28}{32}\selectfont]
       (t) at ($(l.south west)+(0.333em,-0.05)$) {#1};

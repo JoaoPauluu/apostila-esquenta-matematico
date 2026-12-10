@@ -1,0 +1,56 @@
+% =====================================================================
+%  Apêndice D — Formulário de geometria plana e espacial
+% =====================================================================
+\chapter{Formulário de Geometria}
+
+\section{Geometria plana}
+
+\begin{center}
+  \renewcommand{\arraystretch}{1.6}
+  \begin{tabular}{p{3.4cm}p{4.6cm}p{5cm}}
+    \cabtab \cab{Figura} & \cab{Área} & \cab{Observações} \\
+    Quadrado (lado $\ell$) & $A = \ell^2$ & diagonal $d = \ell\sqrt2$ \\
+    Retângulo ($b \times h$) & $A = b\,h$ & diagonal $d = \sqrt{b^2 + h^2}$ \\
+    Paralelogramo & $A = b\,h$ & $h$: altura relativa à base $b$ \\
+    Trapézio & $A = \dfrac{(B + b)\,h}{2}$ & $B$, $b$: bases \\
+    Losango & $A = \dfrac{D\,d}{2}$ & $D$, $d$: diagonais \\
+    Triângulo & $A = \dfrac{b\,h}{2} = \dfrac{ab\,\mathrm{sen}\,\hat C}{2}$ & Heron: $\sqrt{p(p - a)(p - b)(p - c)}$ \\
+    Triângulo equilátero & $A = \dfrac{\ell^2\sqrt3}{4}$ & altura $h = \dfrac{\ell\sqrt3}{2}$ \\
+    Hexágono regular & $A = \dfrac{3\ell^2\sqrt3}{2}$ & seis triângulos equiláteros \\
+    Círculo (raio $r$) & $A = \pi r^2$ & comprimento $C = 2\pi r$ \\
+    Setor (ângulo $\theta$ rad) & $A = \dfrac{\theta r^2}{2}$ & arco $\ell = \theta r$ \\
+  \end{tabular}
+\end{center}
+
+\begin{propriedade}[Triângulos]
+  \begin{itemize}
+    \item Soma dos ângulos internos: $180^\circ$; de um polígono de $n$ lados: $(n - 2)\cdot 180^\circ$.
+    \item Pitágoras: $a^2 = b^2 + c^2$ (triângulo retângulo de hipotenusa $a$).
+    \item Lei dos senos: $\dfrac{a}{\mathrm{sen}\,\hat A} = \dfrac{b}{\mathrm{sen}\,\hat B} = \dfrac{c}{\mathrm{sen}\,\hat C} = 2R$.
+    \item Lei dos cossenos: $a^2 = b^2 + c^2 - 2bc\cos\hat A$.
+    \item No triângulo retângulo: $\mathrm{sen} = \frac{\text{cat. oposto}}{\text{hipotenusa}}$,
+      $\cos = \frac{\text{cat. adjacente}}{\text{hipotenusa}}$, $\mathrm{tg} = \frac{\text{cat. oposto}}{\text{cat. adjacente}}$.
+  \end{itemize}
+\end{propriedade}
+
+\section{Geometria espacial}
+
+\begin{center}
+  \renewcommand{\arraystretch}{1.6}
+  \begin{tabular}{p{3.6cm}p{4.4cm}p{5cm}}
+    \cabtab \cab{Sólido} & \cab{Volume} & \cab{Área da superfície} \\
+    Cubo (aresta $a$) & $V = a^3$ & $A = 6a^2$; diagonal $a\sqrt3$ \\
+    Paralelepípedo & $V = abc$ & $A = 2(ab + ac + bc)$ \\
+    Prisma & $V = A_b\,h$ & $A = 2A_b + A_\ell$ \\
+    Pirâmide & $V = \dfrac{A_b\,h}{3}$ & $A = A_b + A_\ell$ \\
+    Cilindro (raio $r$) & $V = \pi r^2 h$ & $A = 2\pi r^2 + 2\pi r h$ \\
+    Cone (geratriz $g$) & $V = \dfrac{\pi r^2 h}{3}$ & $A = \pi r^2 + \pi r g$, \ $g^2 = r^2 + h^2$ \\
+    Esfera (raio $r$) & $V = \dfrac{4}{3}\pi r^3$ & $A = 4\pi r^2$ \\
+  \end{tabular}
+\end{center}
+
+\begin{curiosidade}[Arquimedes e a esfera]
+  Arquimedes provou que a esfera tem $\frac23$ do volume do cilindro que a circunscreve, e
+  pediu que essa figura fosse gravada no seu túmulo. No Cálculo~II você poderá deduzir
+  $V = \frac43\pi r^3$ com uma integral.
+\end{curiosidade}

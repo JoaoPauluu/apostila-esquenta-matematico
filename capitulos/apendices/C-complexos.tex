@@ -1,0 +1,80 @@
+% =====================================================================
+%  Apêndice C — Números complexos (opcional)
+% =====================================================================
+\chapter{Números Complexos}
+
+\begin{nota}[Leitura opcional]
+  Este apêndice não é pré-requisito para Cálculo~I, mas os complexos aparecem em
+  Equações Diferenciais, Circuitos Elétricos e Sinais.
+\end{nota}
+
+\section{A unidade imaginária}
+
+A equação $x^2 + 1 = 0$ não tem solução real. Criamos um número $i$ com
+\[
+  i^2 = -1,
+\]
+e chamamos de \textbf{número complexo} toda expressão $z = a + bi$, com $a, b \in \mathbb{R}$.
+$a = \mathrm{Re}(z)$ é a parte real e $b = \mathrm{Im}(z)$ a parte imaginária.
+
+\begin{propriedade}[Operações]
+  \begin{align*}
+    (a + bi) + (c + di) &= (a + c) + (b + d)i \\
+    (a + bi)(c + di) &= (ac - bd) + (ad + bc)i
+  \end{align*}
+  O \textbf{conjugado} de $z = a + bi$ é $\bar z = a - bi$, e $z\,\bar z = a^2 + b^2$.
+  Para dividir, multiplique numerador e denominador pelo conjugado do denominador.
+\end{propriedade}
+
+\section{Plano de Argand-Gauss e forma trigonométrica}
+
+\begin{center}
+  \begin{tikzpicture}[font=\sffamily\small, scale=1.3]
+    \draw[->, cinza] (-0.3,0) -- (3,0) node[right] {Re};
+    \draw[->, cinza] (0,-0.3) -- (0,2.3) node[above] {Im};
+    \draw[thick, primaria, ->] (0,0) -- (2.2,1.6);
+    \fill[primaria] (2.2,1.6) circle (1.5pt) node[above right] {$z = a + bi$};
+    \draw[dashed, cinza] (2.2,0) node[below] {$a$} -- (2.2,1.6) -- (0,1.6) node[left] {$b$};
+    \draw (0.5,0) arc (0:36:0.5); \node at (0.7,0.2) {$\theta$};
+    \node[primaria, above left] at (1.1,0.8) {$\rho$};
+  \end{tikzpicture}
+\end{center}
+
+O complexo $a + bi$ é o ponto $(a, b)$. Sua distância à origem é o \textbf{módulo}
+$\rho = |z| = \sqrt{a^2 + b^2}$, e o ângulo com o eixo real é o \textbf{argumento} $\theta$:
+\[
+  z = \rho(\cos\theta + i\,\mathrm{sen}\,\theta).
+\]
+
+\begin{teorema}[Fórmula de De Moivre]
+  $\left[\rho(\cos\theta + i\,\mathrm{sen}\,\theta)\right]^n = \rho^n\left(\cos n\theta + i\,\mathrm{sen}\,n\theta\right)$.
+\end{teorema}
+
+\begin{curiosidade}[A fórmula de Euler]
+  No Cálculo~II você verá que $e^{i\theta} = \cos\theta + i\,\mathrm{sen}\,\theta$. Com $\theta = \pi$,
+  obtém-se $e^{i\pi} + 1 = 0$, que reúne os cinco números mais famosos da Matemática.
+\end{curiosidade}
+
+\section{Exercícios}
+
+% q2502
+\begin{exercicio}[Noções da Matemática]
+  Determine a soma dos reais $x$ e $y$ para os quais $x^2 + y^2 + 5i = 13 + xyi$.
+\tcblower
+  $x^2 + y^2 = 13$ e $xy = 5$, logo $(x + y)^2 = 13 + 10 = 23$ e $x + y = \pm\sqrt{23}$.
+\end{exercicio}
+
+% q2385
+\begin{exercicio}[A Matemática do Ensino Médio -- SBM]
+  Determine $\left|\dfrac{1 + ai}{1 - ai}\right|$, $a$ real.
+\tcblower
+  $\frac{|1 + ai|}{|1 - ai|} = \frac{\sqrt{1 + a^2}}{\sqrt{1 + a^2}} = 1$.
+\end{exercicio}
+
+% q2384
+\begin{exercicio}[A Matemática do Ensino Médio -- SBM]
+  Determine $(1 - i\sqrt3)^5$.
+\tcblower
+  $1 - i\sqrt3 = 2\left(\cos\left(-\frac{\pi}{3}\right) + i\,\mathrm{sen}\left(-\frac{\pi}{3}\right)\right)$;
+  por De Moivre, $32\left(\cos\left(-\frac{5\pi}{3}\right) + i\,\mathrm{sen}\left(-\frac{5\pi}{3}\right)\right) = 16 + 16\sqrt3\,i$.
+\end{exercicio}

@@ -1,0 +1,144 @@
+% =====================================================================
+%  Apêndice A — Linguagem matemática
+% =====================================================================
+\chapter{Linguagem Matemática}
+
+\begin{motivacao}
+  Nas aulas de Cálculo, o professor escreve frases como
+  ``$\forall\,\varepsilon > 0,\ \exists\,\delta > 0$ tal que $0 < |x - a| < \delta \Rightarrow |f(x) - L| < \varepsilon$''.
+  Antes de entender o conteúdo, é preciso saber \emph{ler} a frase. Este apêndice é um
+  pequeno dicionário.
+\end{motivacao}
+
+\section{Conjuntos}
+
+\begin{center}
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{lll}
+    \cabtab \cab{Símbolo} & \cab{Lê-se} & \cab{Exemplo} \\
+    $x \in A$ & $x$ pertence a $A$ & $2 \in \mathbb{N}$ \\
+    $A \subset B$ & $A$ está contido em $B$ & $\mathbb{N} \subset \mathbb{Z}$ \\
+    $A \cup B$ & $A$ união $B$ (está em $A$ \emph{ou} em $B$) & $\{1,2\} \cup \{2,3\} = \{1,2,3\}$ \\
+    $A \cap B$ & $A$ interseção $B$ (está em $A$ \emph{e} em $B$) & $\{1,2\} \cap \{2,3\} = \{2\}$ \\
+    $A \setminus B$ & diferença: está em $A$ e não em $B$ & $\mathbb{R} \setminus \{0\} = \mathbb{R}^*$ \\
+    $\varnothing$ & conjunto vazio & $\{x \in \mathbb{R} \mid x^2 < 0\} = \varnothing$ \\
+    $\{x \in A \mid P(x)\}$ & os $x$ de $A$ tais que $P(x)$ & $\{x \in \mathbb{R} \mid x > 0\} = (0, +\infty)$ \\
+  \end{tabular}
+\end{center}
+
+\section{Quantificadores}
+
+\begin{definicao}[Para todo e existe]
+  \begin{itemize}
+    \item $\forall x \in A,\ P(x)$: \textbf{para todo} $x$ de $A$, $P(x)$ é verdadeira.
+    \item $\exists\, x \in A,\ P(x)$: \textbf{existe} (pelo menos um) $x$ em $A$ com $P(x)$ verdadeira.
+    \item $\exists!\, x$: existe um \textbf{único} $x$.
+  \end{itemize}
+\end{definicao}
+
+\begin{atencao}[A ordem importa]
+  ``$\forall x \in \mathbb{R},\ \exists\, y \in \mathbb{R},\ y > x$'' é verdadeira (para cada número
+  há um maior). Já ``$\exists\, y \in \mathbb{R},\ \forall x \in \mathbb{R},\ y > x$'' é falsa
+  (não existe um número maior que todos).
+\end{atencao}
+
+\section{Implicação, equivalência e negação}
+
+\begin{definicao}[Implicação e equivalência]
+  \begin{itemize}
+    \item $P \Rightarrow Q$: ``se $P$, então $Q$''. $P$ é condição \emph{suficiente} para $Q$; $Q$ é condição \emph{necessária} para $P$.
+    \item $P \Leftrightarrow Q$: ``$P$ se, e somente se, $Q$'': vale $P \Rightarrow Q$ e $Q \Rightarrow P$.
+  \end{itemize}
+\end{definicao}
+
+\begin{exemplo}[A recíproca pode ser falsa]
+  ``$x = 2 \Rightarrow x^2 = 4$'' é verdadeira, mas a recíproca ``$x^2 = 4 \Rightarrow x = 2$''
+  é falsa ($x = -2$ é um contraexemplo).
+  \begin{resolucao}
+    Por isso, ao elevar ao quadrado os dois lados de uma equação (Capítulo~3), é preciso
+    verificar as soluções encontradas.
+  \end{resolucao}
+\end{exemplo}
+
+\begin{propriedade}[Negações]
+  \begin{center}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{ll}
+      \cabtab \cab{Afirmação} & \cab{Negação} \\
+      $P$ e $Q$ & (não $P$) ou (não $Q$) \\
+      $P$ ou $Q$ & (não $P$) e (não $Q$) \\
+      $\forall x,\ P(x)$ & $\exists\, x$, não $P(x)$ \\
+      $\exists\, x,\ P(x)$ & $\forall x$, não $P(x)$ \\
+      $P \Rightarrow Q$ & $P$ e (não $Q$) \\
+    \end{tabular}
+  \end{center}
+\end{propriedade}
+
+\begin{dica}[Contrapositiva]
+  $P \Rightarrow Q$ é equivalente a (não $Q$) $\Rightarrow$ (não $P$). ``Se chove, a rua
+  molha'' equivale a ``se a rua não está molhada, não choveu''.
+\end{dica}
+
+\section{Como ler uma definição}
+
+Uma boa estratégia diante de uma definição nova:
+\begin{enumerate}
+  \item identifique \textbf{o que} está sendo definido e \textbf{sobre que objetos};
+  \item reescreva-a com suas palavras;
+  \item construa um \textbf{exemplo} e um \textbf{contraexemplo};
+  \item desenhe, sempre que possível.
+\end{enumerate}
+
+\section{Somatório}
+
+\begin{definicao}[Notação $\Sigma$]
+  \[
+    \sum_{i=1}^{n} a_i = a_1 + a_2 + \cdots + a_n.
+  \]
+  A letra $i$ é o \textbf{índice} (``mudo'': trocar por $k$ não muda nada).
+\end{definicao}
+
+\begin{exemplo}[Lendo um somatório]
+  Calcule $\displaystyle\sum_{k=1}^{4} k^2$ e $\displaystyle\sum_{i=1}^{100} 3$.
+  \begin{resolucao}
+    $1 + 4 + 9 + 16 = 30$. \quad A segunda soma tem 100 parcelas iguais a 3: vale $300$.
+  \end{resolucao}
+\end{exemplo}
+
+\section{Exercícios}
+
+% q1037
+\begin{exercicio}[A Matemática do Ensino Médio -- SBM]
+  Considere os conjuntos abaixo:
+  $F$ = conjunto de todos os filósofos; $M$ = conjunto de todos os matemáticos;
+  $C$ = conjunto de todos os cientistas; $P$ = conjunto de todos os professores.
+  \begin{itens}(1)
+    \task Exprima cada uma das afirmativas abaixo usando a linguagem de conjuntos:
+      1) Todos os matemáticos são cientistas.
+      2) Alguns matemáticos são professores.
+      3) Alguns cientistas são filósofos.
+      4) Todos os filósofos são cientistas ou professores.
+      5) Nem todo professor é cientista.
+    \task Faça o mesmo com as afirmativas abaixo:
+      6) Alguns matemáticos são filósofos.
+      7) Nem todo filósofo é cientista.
+      8) Alguns filósofos são professores.
+      9) Se um filósofo não é matemático, ele é professor.
+      10) Alguns filósofos são matemáticos.
+    \task Tomando as cinco primeiras afirmativas como hipóteses, verifique quais das
+      afirmativas do segundo grupo são necessariamente verdadeiras.
+  \end{itens}
+\tcblower
+  a) 1) $M \subset C$; 2) $M \cap P \neq \varnothing$; 3) $C \cap F \neq \varnothing$;
+  4) $F \subset C \cup P$; 5) $P \cap C^c \neq \varnothing$. \quad
+  b) 6) $M \cap F \neq \varnothing$; 7) $F \cap C^c \neq \varnothing$; 8) $F \cap P \neq \varnothing$;
+  9) $F \subset M \cup P$; 10) $F \cap M \neq \varnothing$. \quad
+  c) Apenas a 9).
+\end{exercicio}
+
+% q2992
+\begin{exercicio}[Noções da Matemática]
+  Calcule $\left[\displaystyle\sum_{i=1}^{20}(2i - 4)\right]^2$.
+\tcblower
+  A soma é uma PA de $-2$ a $36$ com 20 termos: $\frac{(-2 + 36)\cdot 20}{2} = 340$; ao quadrado, $115\,600$.
+\end{exercicio}

@@ -1,0 +1,107 @@
+% =====================================================================
+%  Apêndice B — Módulo e desigualdades
+% =====================================================================
+\chapter{Módulo e Desigualdades}
+
+\begin{nocalculo}
+  A definição formal de limite é escrita com módulos:
+  ``$|x - a| < \delta$'' significa ``$x$ está a menos de $\delta$ de $a$''. Traduzir
+  módulos em intervalos (e vice-versa) é uma habilidade que o Cálculo usa o tempo todo.
+\end{nocalculo}
+
+\section{Módulo como distância}
+
+\begin{definicao}[Módulo]
+  \[
+    |x| = \begin{cases} x, & \text{se } x \geq 0,\\ -x, & \text{se } x < 0. \end{cases}
+  \]
+  Geometricamente, $|x|$ é a distância de $x$ até $0$, e $|x - a|$ é a
+  \textbf{distância entre $x$ e $a$} na reta.
+\end{definicao}
+
+\begin{center}
+  \begin{tikzpicture}[font=\sffamily\small]
+    \draw[->, cinza] (-0.5,0) -- (8.5,0);
+    \fill[primaria] (2,0) circle (2pt) node[below=3pt] {$a$};
+    \fill[secundaria] (6.5,0) circle (2pt) node[below=3pt] {$x$};
+    \draw[<->, thick, corAtencao] (2,0.35) -- (6.5,0.35);
+    \node[above, corAtencao] at (4.25,0.35) {$|x - a|$};
+  \end{tikzpicture}
+\end{center}
+
+\begin{propriedade}[Propriedades]
+  Para $x, y \in \mathbb{R}$:\quad $|x| \geq 0$; \quad $|xy| = |x|\,|y|$; \quad
+  $\sqrt{x^2} = |x|$; \quad $|x|^2 = x^2$.
+\end{propriedade}
+
+\needspace{10\baselineskip}
+\section{Equações e inequações modulares}
+
+\begin{propriedade}[Regras práticas]
+  Seja $r > 0$.
+  \begin{itemize}
+    \item $|x| = r \iff x = r$ ou $x = -r$;
+    \item $|x| < r \iff -r < x < r$ \quad (distância até $0$ menor que $r$);
+    \item $|x| > r \iff x < -r$ ou $x > r$.
+  \end{itemize}
+\end{propriedade}
+
+\begin{exemplo}[Intervalo centrado]
+  Resolva $|x - 3| < 0{,}1$.
+  \begin{resolucao}
+    $-0{,}1 < x - 3 < 0{,}1 \iff 2{,}9 < x < 3{,}1$: os números a menos de $0{,}1$ de $3$.
+  \end{resolucao}
+\end{exemplo}
+
+\begin{dica}[De volta e de ida]
+  O intervalo $(a - \delta,\ a + \delta)$ é exatamente $\{x \mid |x - a| < \delta\}$.
+  E um intervalo $(c, d)$ qualquer pode ser escrito como $\left|x - \frac{c + d}{2}\right| < \frac{d - c}{2}$
+  (centro e raio).
+\end{dica}
+
+\section{Desigualdade triangular}
+
+\begin{teorema}[Desigualdade triangular]
+  Para quaisquer $x, y \in \mathbb{R}$, \quad $|x + y| \leq |x| + |y|$.
+\end{teorema}
+
+\begin{proof}
+  Temos $-|x| \leq x \leq |x|$ e $-|y| \leq y \leq |y|$. Somando,
+  $-(|x| + |y|) \leq x + y \leq |x| + |y|$, que é exatamente $|x + y| \leq |x| + |y|$.
+\end{proof}
+
+\begin{erroscomuns}
+  \erro{$|x + y| = |x| + |y|$}{$|x + y| \leq |x| + |y|$ (igualdade só com mesmo sinal)}
+  \erro{$\sqrt{x^2} = x$}{$\sqrt{x^2} = |x|$}
+  \erro{$|x| < 3 \Rightarrow x < 3$ e pronto}{$-3 < x < 3$}
+\end{erroscomuns}
+
+\section{Exercícios}
+
+% q1104
+\begin{exercicio}[Noções da Matemática]
+  Resolva as equações na incógnita $x$:
+  \begin{itens}(2)
+    \task $|x - 3| = 8$
+    \task $|x - 4|\cdot|x + 2| = 0$
+    \task $|x - 1|\cdot|x + 2| = 4$
+    \task $|6x - 7| = |3 + 2x|$
+    \task $|9x| - 11 = x$
+  \end{itens}
+\tcblower
+  a) $\{11;\,-5\}$ \quad b) $\{4;\,-2\}$ \quad c) $\{-3;\,2\}$ \quad
+  d) $\left\{\frac52;\,\frac12\right\}$ \quad e) $\left\{\frac{11}{8};\,-\frac{11}{10}\right\}$
+\end{exercicio}
+
+% q1105
+\begin{exercicio}[Noções da Matemática]
+  Resolva as inequações na incógnita $x$:
+  \begin{itens}(3)
+    \task $|2x - 3| < \dfrac12$
+    \task $|2x - 4| \geq 8$
+    \task $|x + 3| < |x - 8|$
+  \end{itens}
+\tcblower
+  a) $\frac54 < x < \frac74$ \quad b) $x \leq -2$ ou $x \geq 6$ \quad
+  c) $x < \frac52$ ($x$ mais perto de $-3$ que de $8$: à esquerda do ponto médio).
+\end{exercicio}
