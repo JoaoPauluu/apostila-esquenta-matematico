@@ -1,0 +1,568 @@
+% =====================================================================
+%  Capítulo 4 — Funções: o conceito central
+%  Exercícios: todos do banco de questões (ids anotados em comentário).
+% =====================================================================
+\chapter{Funções: o Conceito Central}
+
+\begin{objetivos}
+  \begin{itemize}
+    \item localizar pontos no plano cartesiano e calcular distâncias entre eles;
+    \item entender o que é uma função e identificar domínio, contradomínio e imagem;
+    \item ler gráficos: crescimento, sinal, paridade e o teste da reta vertical;
+    \item transformar gráficos por translações e reflexões;
+    \item compor funções e obter a inversa de uma função bijetora;
+    \item trabalhar com funções definidas por partes.
+  \end{itemize}
+\end{objetivos}
+
+\section{Por que funções?}
+
+\begin{motivacao}
+  Um táxi cobra R\$ 5,50 de bandeirada mais R\$ 3,20 por quilômetro. O preço é uma
+  \emph{função} da distância: $P(d) = 5{,}50 + 3{,}20\,d$. A conta de luz é uma função do
+  consumo, calculada por faixas (até 100\,kWh uma tarifa, acima disso outra). A conversão de
+  temperatura $F = \frac95 C + 32$ é uma função, e a conversão de volta,
+  $C = \frac59(F - 32)$, é a sua \emph{inversa}. Sempre que uma quantidade depende de outra,
+  há uma função por trás.
+\end{motivacao}
+
+\begin{nocalculo}
+  O Cálculo é, literalmente, o estudo das funções: limites, derivadas e integrais são
+  operações feitas \emph{sobre} funções. A regra da cadeia é a derivada de uma
+  \textbf{composição}; derivar $\ln x$ usa que ela é a \textbf{inversa} de $e^x$; e esboçar
+  gráficos com translações e reflexões economiza muito trabalho. Se houver um capítulo desta
+  apostila para estudar com mais carinho, é este.
+\end{nocalculo}
+
+\section{O plano cartesiano}
+
+Cada ponto do plano corresponde a um \textbf{par ordenado} $(x, y)$: $x$ é a abscissa e $y$
+a ordenada. Os eixos dividem o plano em quatro \textbf{quadrantes}.
+
+\begin{center}
+  \begin{tikzpicture}[font=\sffamily\small,scale=0.8]
+    \fill[primaria!6] (0,0) rectangle (3.6,2.6);
+    \fill[secundaria!8] (-3.6,0) rectangle (0,2.6);
+    \fill[primaria!6] (-3.6,-2.6) rectangle (0,0);
+    \fill[secundaria!8] (0,-2.6) rectangle (3.6,0);
+    \draw[-latex,thick] (-3.8,0) -- (3.9,0) node[right] {$x$};
+    \draw[-latex,thick] (0,-2.8) -- (0,2.9) node[above] {$y$};
+    \node[text=primaria] at (2.6,2.1) {1º Q $(+,+)$};
+    \node[text=primaria] at (-2.6,2.1) {2º Q $(-,+)$};
+    \node[text=primaria] at (-2.6,-2.1) {3º Q $(-,-)$};
+    \node[text=primaria] at (2.6,-2.1) {4º Q $(+,-)$};
+    \fill[corAtencao] (2,1) circle (2.5pt) node[above right] {$A(2,1)$};
+    \fill[corAtencao] (-1,-1.5) circle (2.5pt) node[left] {$B(-1,-1{,}5)$};
+    \draw[dashed,cinza] (2,0) -- (2,1) -- (0,1);
+  \end{tikzpicture}
+\end{center}
+
+\begin{teorema}[Distância entre dois pontos]
+  A distância entre $A(x_A, y_A)$ e $B(x_B, y_B)$ é
+  \[
+    d_{AB} = \sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}.
+  \]
+\end{teorema}
+
+\begin{proof}
+  Os pontos $A$, $B$ e $C(x_B, y_A)$ formam um triângulo retângulo em $C$, com catetos
+  $|x_B - x_A|$ e $|y_B - y_A|$. Pelo Teorema de Pitágoras, $d_{AB}^2$ é a soma dos quadrados
+  dos catetos.
+\end{proof}
+
+\begin{exemplo}[Calculando distâncias]
+  Calcule a distância entre $A(1, -2)$ e $B(4, 2)$.
+  \begin{resolucao}
+    $d_{AB} = \sqrt{(4 - 1)^2 + (2 - (-2))^2} = \sqrt{9 + 16} = 5$.
+  \end{resolucao}
+\end{exemplo}
+
+\section{O conceito de função}
+
+\begin{definicao}[Função]
+  Uma \textbf{função} $f\colon A \to B$ é uma regra que associa a \textbf{cada} elemento $x$
+  de $A$ \textbf{um único} elemento $f(x)$ de $B$.
+  \begin{itemize}
+    \item $A$ é o \textbf{domínio} $D(f)$: as entradas permitidas.
+    \item $B$ é o \textbf{contradomínio}: onde as saídas ``moram''.
+    \item A \textbf{imagem} $\operatorname{Im}(f)$ é o conjunto das saídas que realmente ocorrem; $\operatorname{Im}(f) \subset B$.
+  \end{itemize}
+\end{definicao}
+
+\begin{center}
+  \begin{tikzpicture}[font=\sffamily\small]
+    \draw[primaria,line width=0.8pt,fill=primaria!6] (0,0) ellipse (1cm and 1.6cm);
+    \draw[secundaria,line width=0.8pt,fill=secundaria!8] (4,0) ellipse (1cm and 1.6cm);
+    \node[text=primaria,font=\sffamily\bfseries] at (0,1.95) {$A$};
+    \node[text=secundaria,font=\sffamily\bfseries] at (4,1.95) {$B$};
+    \foreach \y/\lab in {0.8/1,0/2,-0.8/3} \node (a\lab) at (0,\y) {$\lab$};
+    \foreach \y/\lab in {1.0/2,0.3/4,-0.4/6,-1.1/8} \node (b\lab) at (4,\y) {$\lab$};
+    \draw[-latex,corAtencao,thick] (a1) -- (b2);
+    \draw[-latex,corAtencao,thick] (a2) -- (b4);
+    \draw[-latex,corAtencao,thick] (a3) -- (b6);
+    \node[align=center,font=\sffamily\footnotesize,text=tinta] at (2,-2.1)
+      {$f(x) = 2x$: $D(f) = \{1,2,3\}$, \ $\operatorname{Im}(f) = \{2,4,6\}$};
+  \end{tikzpicture}
+\end{center}
+
+\begin{dica}[Domínio natural]
+  Quando só a fórmula é dada, o domínio é o maior subconjunto de $\mathbb{R}$ onde ela faz
+  sentido. As duas restrições mais comuns:
+  \textbf{denominador $\neq 0$} e \textbf{radicando de raiz de índice par $\geq 0$}.
+\end{dica}
+
+\begin{exemplo}[Domínio natural]
+  Determine o domínio de $f(x) = \dfrac{\sqrt{x + 3}}{x - 1}$.
+  \begin{resolucao}
+    Precisamos de $x + 3 \geq 0$ (isto é, $x \geq -3$) e $x - 1 \neq 0$ (isto é, $x \neq 1$).
+    Logo $D(f) = [-3,\, 1) \cup (1,\, +\infty)$.
+  \end{resolucao}
+\end{exemplo}
+
+\section{Gráficos}
+
+O \textbf{gráfico} de $f$ é o conjunto dos pontos $(x, f(x))$ com $x \in D(f)$.
+
+\begin{propriedade}[Teste da reta vertical]
+  Uma curva no plano é gráfico de uma função de $x$ se, e somente se, \textbf{toda reta
+  vertical a corta no máximo uma vez}. (Cortar duas vezes significaria um $x$ com duas imagens.)
+\end{propriedade}
+
+\begin{center}
+  \begin{tikzpicture}[font=\sffamily\small]
+    \begin{axis}[esquenta, width=5.2cm, height=4.4cm, xmin=-2.3, xmax=2.3, ymin=-1.5, ymax=4.5,
+                 xtick=\empty, ytick=\empty, title={\textcolor{corCerto}{é função}}]
+      \addplot[domain=-2:2, samples=50, very thick, primaria] {x^2};
+      \addplot[dashed, corAtencao, thick] coordinates {(1,-1.5) (1,4.5)};
+    \end{axis}
+  \end{tikzpicture}\hspace{1cm}
+  \begin{tikzpicture}[font=\sffamily\small]
+    \begin{axis}[esquenta, width=5.2cm, height=4.4cm, xmin=-0.5, xmax=4.5, ymin=-2.6, ymax=2.6,
+                 xtick=\empty, ytick=\empty, title={\textcolor{corErro}{não é função}}]
+      \addplot[domain=-2.1:2.1, samples=50, very thick, primaria] ({x^2}, {x});
+      \addplot[dashed, corAtencao, thick] coordinates {(2,-2.6) (2,2.6)};
+    \end{axis}
+  \end{tikzpicture}
+\end{center}
+
+\subsection{Crescimento e paridade}
+
+\begin{definicao}[Crescente e decrescente]
+  Em um intervalo $I$, $f$ é \textbf{crescente} se $x_1 < x_2 \Rightarrow f(x_1) < f(x_2)$,
+  e \textbf{decrescente} se $x_1 < x_2 \Rightarrow f(x_1) > f(x_2)$.
+\end{definicao}
+
+\begin{definicao}[Funções par e ímpar]
+  Para $x$ e $-x$ no domínio:
+  \begin{itemize}
+    \item $f$ é \textbf{par} se $f(-x) = f(x)$: o gráfico é simétrico em relação ao eixo $y$ (ex.: $x^2$, $|x|$).
+    \item $f$ é \textbf{ímpar} se $f(-x) = -f(x)$: o gráfico é simétrico em relação à origem (ex.: $x^3$, $\frac1x$).
+  \end{itemize}
+  A maioria das funções não é nem par nem ímpar, como $x + 1$.
+\end{definicao}
+
+\begin{exemplo}[Testando a paridade]
+  Classifique $f(x) = x^4 - 3x^2$ e $g(x) = x^3 + x$.
+  \begin{resolucao}
+    $f(-x) = (-x)^4 - 3(-x)^2 = x^4 - 3x^2 = f(x)$: $f$ é par.
+    \ $g(-x) = -x^3 - x = -(x^3 + x) = -g(x)$: $g$ é ímpar.
+  \end{resolucao}
+\end{exemplo}
+
+\section{Transformações de gráficos}
+
+Conhecendo o gráfico de $y = f(x)$, obtemos vários outros sem fazer tabela nenhuma.
+
+\begin{center}
+  \renewcommand{\arraystretch}{1.35}
+  \begin{tabular}{>{\centering\arraybackslash}m{3cm} m{8.4cm}}
+    \cabtab \cab{Nova função} & \cab{Efeito no gráfico de $f$} \\
+    $f(x) + k$ & sobe $k$ unidades ($k > 0$) ou desce ($k < 0$) \\
+    $f(x - h)$ & desloca $h$ unidades para a \textbf{direita} ($h > 0$) \\
+    $f(x + h)$ & desloca $h$ unidades para a \textbf{esquerda} ($h > 0$) \\
+    $-f(x)$ & reflete em torno do eixo $x$ \\
+    $f(-x)$ & reflete em torno do eixo $y$ \\
+    $a \cdot f(x)$ & estica ($a > 1$) ou achata ($0 < a < 1$) verticalmente \\
+  \end{tabular}
+\end{center}
+
+\begin{exemplo}[Esboçando sem tabela]
+  Esboce $g(x) = (x - 2)^2 - 1$ a partir de $f(x) = x^2$.
+  \begin{resolucao}
+    Desloca-se a parábola $2$ unidades para a direita e $1$ para baixo: o vértice vai de
+    $(0, 0)$ para $(2, -1)$.
+    \begin{center}
+      \begin{tikzpicture}[font=\sffamily\small]
+        \begin{axis}[esquenta, width=6.5cm, height=4.6cm, xmin=-2.5, xmax=4.8, ymin=-1.8, ymax=4.5,
+                     xtick={-2,...,4}, ytick={-1,...,4}]
+          \addplot[domain=-2.1:2.1, samples=50, thick, cinza, dashed] {x^2};
+          \addplot[domain=-0.1:4.1, samples=50, very thick, primaria] {(x-2)^2 - 1};
+          \node[cinza] at (axis cs:-1.15,3.3) {$x^2$};
+          \node[primaria] at (axis cs:4.1,2.4) {$g$};
+          \draw[-latex, corAtencao, thick] (axis cs:0,0) -- (axis cs:1.9,-0.95);
+        \end{axis}
+      \end{tikzpicture}
+    \end{center}
+  \end{resolucao}
+\end{exemplo}
+
+\begin{atencao}[O sinal dentro engana]
+  Em $f(x - 2)$ o gráfico vai para a \textbf{direita}, não para a esquerda. Pense assim: o
+  que antes acontecia em $x = 0$ agora acontece quando $x - 2 = 0$, isto é, em $x = 2$.
+\end{atencao}
+
+\section{Funções definidas por partes}
+
+Algumas funções usam fórmulas diferentes em pedaços diferentes do domínio.
+
+\begin{exemplo}[Conta de luz por faixas]
+  Uma distribuidora cobra R\$ 0,60 por kWh nos primeiros 100\,kWh e R\$ 0,90 por kWh
+  excedente. Escreva o valor $V(c)$ da conta em função do consumo $c$ e calcule $V(150)$.
+  \begin{resolucao}
+    \[
+      V(c) = \begin{cases} 0{,}60\,c, & 0 \leq c \leq 100 \\ 60 + 0{,}90\,(c - 100), & c > 100 \end{cases}
+    \]
+    Para $c = 150$ usamos a segunda linha: $V(150) = 60 + 0{,}90 \cdot 50 = 105$ reais.
+  \end{resolucao}
+\end{exemplo}
+
+O exemplo mais importante de função por partes é o \textbf{módulo}:
+$|x| = x$ se $x \geq 0$ e $|x| = -x$ se $x < 0$.
+
+\section{Composição de funções}
+
+\begin{definicao}[Função composta]
+  A \textbf{composta} de $g$ com $f$ é $(g \circ f)(x) = g\big(f(x)\big)$: aplica-se
+  primeiro $f$ e, ao resultado, aplica-se $g$.
+\end{definicao}
+
+\begin{center}
+  \begin{tikzpicture}[font=\sffamily\small, node distance=2.6cm,
+      caixa/.style={draw=primaria, fill=primaria!8, rounded corners=4pt, minimum width=1.2cm, minimum height=0.8cm, line width=0.8pt}]
+    \node (x) {$x$};
+    \node[caixa, right=1.2cm of x] (f) {$f$};
+    \node[right=1.2cm of f] (fx) {$f(x)$};
+    \node[caixa, right=1.2cm of fx] (g) {$g$};
+    \node[right=1.2cm of g] (gfx) {$g\big(f(x)\big)$};
+    \draw[-latex, thick] (x) -- (f);
+    \draw[-latex, thick] (f) -- (fx);
+    \draw[-latex, thick] (fx) -- (g);
+    \draw[-latex, thick] (g) -- (gfx);
+  \end{tikzpicture}
+\end{center}
+
+\begin{exemplo}[A ordem importa]
+  Sendo $f(x) = x + 1$ e $g(x) = x^2$, calcule $(g \circ f)(x)$ e $(f \circ g)(x)$.
+  \begin{resolucao}
+    $(g \circ f)(x) = g(x + 1) = (x + 1)^2$, \ enquanto \ $(f \circ g)(x) = f(x^2) = x^2 + 1$.
+    Em geral, $g \circ f \neq f \circ g$.
+  \end{resolucao}
+\end{exemplo}
+
+\section{Funções injetoras, sobrejetoras e inversas}
+
+\begin{definicao}[Injetora, sobrejetora, bijetora]
+  Uma função $f\colon A \to B$ é
+  \begin{itemize}
+    \item \textbf{injetora} se elementos diferentes têm imagens diferentes: $x_1 \neq x_2 \Rightarrow f(x_1) \neq f(x_2)$;
+    \item \textbf{sobrejetora} se a imagem é todo o contradomínio: $\operatorname{Im}(f) = B$;
+    \item \textbf{bijetora} se é injetora e sobrejetora ao mesmo tempo.
+  \end{itemize}
+\end{definicao}
+
+\begin{teorema}[Função inversa]
+  Se $f\colon A \to B$ é bijetora, existe uma única $f^{-1}\colon B \to A$ tal que
+  \[
+    f^{-1}\big(f(x)\big) = x \ \text{ para todo } x \in A
+    \qquad\text{e}\qquad
+    f\big(f^{-1}(y)\big) = y \ \text{ para todo } y \in B.
+  \]
+  Os gráficos de $f$ e $f^{-1}$ são \textbf{simétricos em relação à reta $y = x$}.
+\end{teorema}
+
+\begin{exemplo}[Celsius e Fahrenheit]
+  Obtenha a inversa de $F(C) = \frac95 C + 32$.
+  \begin{resolucao}
+    Trocamos os papéis: isolamos $C$ em $F = \frac95 C + 32$:
+    \[
+      F - 32 = \tfrac95 C \iff C = \tfrac59 (F - 32).
+    \]
+    Escrevendo na variável usual, $f(x) = \frac95 x + 32$ tem inversa $f^{-1}(x) = \frac59(x - 32)$.
+  \end{resolucao}
+\end{exemplo}
+
+\begin{center}
+  \begin{tikzpicture}[font=\sffamily\small]
+    \begin{axis}[esquenta, width=6.4cm, height=6.4cm, xmin=-1.5, xmax=5, ymin=-1.5, ymax=5,
+                 xtick=\empty, ytick=\empty, axis equal image]
+      \addplot[domain=-1.5:5, dashed, cinza, thick] {x};
+      \addplot[domain=-1.2:1.5, samples=50, very thick, primaria] {exp(x)};
+      \addplot[domain=0.3:5, samples=60, very thick, secundaria] {ln(x)};
+      \node[primaria] at (axis cs:1.0,4.1) {$f$};
+      \node[secundaria] at (axis cs:4.3,1.0) {$f^{-1}$};
+      \node[cinza] at (axis cs:4.4,4.0) {$y = x$};
+    \end{axis}
+  \end{tikzpicture}
+\end{center}
+
+\begin{dica}[Roteiro para achar a inversa]
+  1) escreva $y = f(x)$; \ 2) troque $x$ por $y$ e $y$ por $x$; \ 3) isole $y$.
+  O resultado é $f^{-1}(x)$. Confira compondo: $f\big(f^{-1}(x)\big)$ deve dar $x$.
+\end{dica}
+
+\begin{erroscomuns}
+  \erro{$f^{-1}(x) = \dfrac{1}{f(x)}$}{$f^{-1}$ é a função inversa, não o inverso multiplicativo}
+  \erro{$f(x - 2)$ desloca para a esquerda}{desloca para a \textbf{direita}}
+  \erro{$(g \circ f)(x) = g(x) \cdot f(x)$}{$(g \circ f)(x) = g\big(f(x)\big)$}
+  \erro{$f(a + b) = f(a) + f(b)$}{falso em geral: $(a + b)^2 \neq a^2 + b^2$}
+  \erro{imagem $=$ contradomínio, sempre}{a imagem é só a parte do contradomínio atingida}
+  \erro{toda curva é gráfico de função}{só as que passam no teste da reta vertical}
+\end{erroscomuns}
+
+\begin{resumo}
+  \begin{itemize}
+    \item $d_{AB} = \sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$.
+    \item Função: cada $x$ do domínio tem \textbf{uma única} imagem. Domínio natural: denominador $\neq 0$, radicando par $\geq 0$.
+    \item Par: $f(-x) = f(x)$ (simetria no eixo $y$); ímpar: $f(-x) = -f(x)$ (simetria na origem).
+    \item $f(x) + k$ move na vertical; $f(x - h)$ move $h$ para a direita; $-f(x)$ e $f(-x)$ refletem.
+    \item $(g \circ f)(x) = g(f(x))$; só bijetoras têm inversa, e o gráfico de $f^{-1}$ é o reflexo de $f$ na reta $y = x$.
+  \end{itemize}
+\end{resumo}
+
+\section{Exercícios}
+
+% q5912
+\begin{exercicio}[Enem 2023]
+  Para concretar a laje de sua residência, uma pessoa contratou uma construtora. Tal empresa
+  informa que o preço $y$ do concreto bombeado é composto de duas partes: uma fixa, chamada
+  de taxa de bombeamento, e uma variável, que depende do volume $x$ de concreto utilizado.
+  Sabe-se que a taxa de bombeamento custa R\$ 500,00 e que o metro cúbico do concreto
+  bombeado é de R\$ 250,00.
+
+  A expressão que representa o preço $y$ em função do volume $x$, em metro cúbico, é
+  \begin{alternativas*}
+    \item $y = 250x$ \item $y = 500x$ \item $y = 750x$ \item $y = 250x + 500$ \item $y = 500x + 250$
+  \end{alternativas*}
+\tcblower
+  (D) Parte fixa $500$ mais $250$ por metro cúbico: $y = 250x + 500$.
+\end{exercicio}
+
+% q6572
+\begin{exercicio}[Enem 2024]
+  O uso de aplicativos de transporte tem sido uma alternativa à população que busca preços
+  mais competitivos para se locomover, principalmente nas grandes cidades. As formas usadas
+  para determinar o valor cobrado por cada viagem variam de um aplicativo para outro, mas,
+  em geral, o valor $V$ a ser pago, em real, varia em função de:
+  \begin{itemize}
+    \item tarifa base $F$: valor fixo, em real, cobrado no início da viagem;
+    \item tempo $T$: tempo, em minuto, de duração da viagem;
+    \item distância $D$: distância percorrida, em quilômetro.
+  \end{itemize}
+  Um desses aplicativos cobra R\$ 2,00 de valor fixo, acrescido de R\$ 0,26 por minuto de
+  viagem e de R\$ 1,40 por quilômetro rodado.
+
+  Nessas condições, a expressão que fornece o valor $V$ a ser pago por uma viagem desse
+  aplicativo é
+  \begin{alternativas}
+    \item $2{,}00F + 0{,}26T + 1{,}40D$
+    \item $2{,}00 + 0{,}26T + 1{,}40D$
+    \item $2{,}00 + 0{,}26T + D$
+    \item $0{,}26T + 1{,}40D$
+    \item $F + T + D$
+  \end{alternativas}
+\tcblower
+  (B) O valor fixo é o próprio $2{,}00$ (não multiplica $F$); somam-se $0{,}26$ por minuto e
+  $1{,}40$ por quilômetro.
+\end{exercicio}
+
+% q1450
+\begin{exercicio}[Noções da Matemática]
+  Determine o valor de $a$ sabendo que a distância entre os pontos $(7;\,1)$ e $(3;\,a)$ é igual a 5.
+\tcblower
+  $(3 - 7)^2 + (a - 1)^2 = 25 \Rightarrow (a - 1)^2 = 9 \Rightarrow a = 4$ ou $a = -2$.
+\end{exercicio}
+
+% q4021
+\begin{exercicio}[Noções da Matemática]
+  Determine o domínio de cada uma das funções definidas abaixo:
+  \begin{itens}(2)
+    \task $f(x) = x^2 - 3x + 2$
+    \task $f(x) = \dfrac{1}{x^2 - 3x + 2}$
+    \task $f(x) = \sqrt{x^2 - 3x + 2}$
+    \task $f(x) = \dfrac{1}{\sqrt{x^2 - 3x + 2}}$
+  \end{itens}
+\tcblower
+  a) $\mathbb{R}$ \quad b) $\mathbb{R} - \{1;\,2\}$ \quad c) $x \leq 1$ ou $x \geq 2$ \quad
+  d) $x < 1$ ou $x > 2$
+\end{exercicio}
+
+% q6891
+\begin{exercicio}[Enem PPL 2023]
+  Em 1953, o veterinário francês Monsier LeBeau descobriu que um cão de pequeno porte tem um
+  ritmo de envelhecimento maior do que o de um ser humano, sendo mais acentuado nos dois
+  primeiros anos de vida. Depois desse tempo, esse ritmo de envelhecimento diminui e
+  obtêm-se as seguintes relações:
+  \begin{itemize}
+    \item um cão de um ano corresponde a um humano de 15 anos;
+    \item um cão de 2 anos corresponde a um humano de 24 anos;
+    \item depois de 2 anos de idade, cada ano vivido por um cão equivale a quatro anos vividos por humanos.
+  \end{itemize}
+  {\small Disponível em: http://online.wsj.com. Acesso em: 16 nov. 2014 (adaptado).}
+
+  Considere o dia em que um cão de pequeno porte completou 6 anos de idade.
+
+  Com base nessas informações, a idade humana, em ano, correspondente à idade desse cão,
+  nesse dia, é
+  \begin{alternativas*}
+    \item 90. \item 60. \item 44. \item 40. \item 35.
+  \end{alternativas*}
+\tcblower
+  (D) É uma função por partes: para $t \geq 2$, $H(t) = 24 + 4(t - 2)$. Logo $H(6) = 24 + 16 = 40$.
+\end{exercicio}
+
+% q6845
+\begin{exercicio}[Enem PPL 2022]
+  A trajetória de uma pessoa que pula de um andaime até o chão é descrita por uma função
+  $y = f(x)$, sendo $x$ e $y$ medidos em metro, conforme mostra a figura.
+  \begin{center}
+    \includegraphics[width=0.55\linewidth]{enem2022ppl-q160}
+  \end{center}
+  Seja $D$ o domínio da função $f(x)$, como definida na figura.
+
+  Para que a situação representada na figura seja real, o domínio dessa função deve ser igual a
+  \begin{alternativas}
+    \item $\{x_2\}$, sendo $x_2$ a raiz positiva de $f(x)$.
+    \item $\{x \in \mathbb{R} \mid 0 \leq x \leq x_2\}$, sendo $x_2$ a raiz positiva de $f(x)$.
+    \item $\{x \in \mathbb{R} \mid x_1 \leq x \leq x_2\}$, sendo $x_1$ e $x_2$ raízes de $f(x)$, com $x_1 < x_2$.
+    \item $\{x \in \mathbb{R} \mid x \geq 0\}$.
+    \item $x \in \mathbb{R}$.
+  \end{alternativas}
+\tcblower
+  (B) O salto começa no andaime ($x = 0$) e termina ao tocar o chão, na raiz positiva $x_2$.
+\end{exercicio}
+
+% q6522
+\begin{exercicio}[Enem 2022]
+  Uma máquina em operação tem sua temperatura $T$ monitorada por meio de um registro gráfico,
+  ao longo do tempo $t$. Essa máquina possui um pistão cuja velocidade $V$ varia com a
+  temperatura $T$ da máquina, de acordo com a expressão $V = T^2 - 4$. Após a máquina
+  funcionar durante o intervalo de tempo de 10 horas, o seu operador analisa o registro
+  gráfico, apresentado na figura, para avaliar a necessidade de eventuais ajustes, sabendo
+  que a máquina apresenta falhas de funcionamento quando a velocidade do pistão se anula.
+  \begin{center}
+    \includegraphics[width=0.55\linewidth]{enem2022-q151}
+  \end{center}
+  Quantas vezes a velocidade do pistão se anulou durante as 10 horas de funcionamento?
+  \begin{alternativas*}
+    \item 1 \item 2 \item 3 \item 4 \item 5
+  \end{alternativas*}
+\tcblower
+  (E) $V = 0 \iff T = \pm 2$. O gráfico cruza $T = 2$ duas vezes e toca $T = -2$ três vezes:
+  $2 + 3 = 5$.
+\end{exercicio}
+
+% q1585
+\begin{exercicio}[Noções da Matemática]
+  Para as funções, de $\mathbb{R}$ em $\mathbb{R}$, definidas pelas ``fórmulas'' abaixo, diga
+  qual é \emph{par} e qual é \emph{ímpar}.
+  \begin{itens}(4)
+    \task $f(x) = 3x - x^3$
+    \task $f(x) = x + 1$
+    \task $f(x) = 5$
+    \task $f(x) = \dfrac{x^5 - x}{x^2 + 1}$
+  \end{itens}
+\tcblower
+  a) ímpar \quad b) nem par nem ímpar \quad c) par \quad d) ímpar
+\end{exercicio}
+
+% q1580
+\begin{exercicio}[Noções da Matemática]
+  Sejam as funções reais definidas por:
+  \[
+    g(x) = 2x \quad\text{e}\quad
+    f(x) = \begin{cases} -x, & \text{se } x \leq 1 \\ x, & \text{se } x > 1 \end{cases}
+  \]
+  \begin{itens}(1)
+    \task Determine $(g \circ f)(0)$, $(f \circ g)(4)$, $(f \circ f)(-1)$ e $(g \circ g)(3)$.
+    \task Determine $(g \circ f)(x)$ e $(f \circ g)(x)$.
+  \end{itens}
+\tcblower
+  a) $0$; \ $8$; \ $-1$; \ $12$. \quad
+  b) $g(f(x)) = -2x$ se $x \leq 1$ e $2x$ se $x > 1$; \
+  $f(g(x)) = -2x$ se $x \leq \frac12$ e $2x$ se $x > \frac12$.
+\end{exercicio}
+
+% q1581
+\begin{exercicio}[Noções da Matemática]
+  Se $f(x) = 2x - 3$ e $f[g(x)] = x$, determine $g(x)$.
+\tcblower
+  $2g(x) - 3 = x \Rightarrow g(x) = \dfrac{x + 3}{2}$.
+\end{exercicio}
+
+% q6557
+\begin{exercicio}[Enem 2024]
+  Três grandezas (I, II e III) se relacionam entre si. Os gráficos a seguir, formados por
+  segmentos de reta, descrevem as relações de dependência existentes entre as grandezas I e II,
+  e entre as grandezas II e III.
+  \begin{center}
+    \begin{tikzpicture}[font=\sffamily\small]
+      \begin{axis}[esquenta, width=5.4cm, height=4.6cm, xmin=0, xmax=4.6, ymin=0, ymax=4.6,
+                   xtick={1,...,4}, ytick={1,...,4}, grid=major, grid style={dashed,cinza!60},
+                   xlabel={Grandeza I}, ylabel={Grandeza II}]
+        \addplot[very thick, sharp plot, corAtencao, mark=*, mark size=2.5pt] coordinates {(0,0) (2,3) (4,4)};
+      \end{axis}
+    \end{tikzpicture}\hspace{6mm}
+    \begin{tikzpicture}[font=\sffamily\small]
+      \begin{axis}[esquenta, width=5.4cm, height=4.6cm, xmin=0, xmax=4.6, ymin=0, ymax=4.6,
+                   xtick={1,...,4}, ytick={1,...,4}, grid=major, grid style={dashed,cinza!60},
+                   xlabel={Grandeza II}, ylabel={Grandeza III}]
+        \addplot[very thick, sharp plot, corAtencao, mark=*, mark size=2.5pt] coordinates {(0,4) (3,1) (4,3)};
+      \end{axis}
+    \end{tikzpicture}
+  \end{center}
+  O valor máximo assumido pela grandeza III, quando a grandeza I varia de 1 a 3, é
+  \begin{alternativas*}
+    \item 1,0. \item 2,5. \item 3,0. \item 3,5. \item 4,0.
+  \end{alternativas*}
+\tcblower
+  (B) É uma composição. Para I $\in [1, 3]$, II vai de $1{,}5$ a $3{,}5$. Nesse trecho, III
+  vale $2{,}5$ em II $= 1{,}5$, cai até $1$ em II $= 3$ e sobe a $2$ em II $= 3{,}5$.
+  O máximo é $2{,}5$.
+\end{exercicio}
+
+% q1612
+\begin{exercicio}[Noções da Matemática]
+  Considere a função $f$, de $\mathbb{R}$ em $\mathbb{R}$, definida por $f(x) = 2x - 5$.
+  \begin{itens}(2)
+    \task Determine $f^{-1}$.
+    \task Calcule $(f \circ f^{-1})(x)$ e $f^{-1}[f(x)]$.
+  \end{itens}
+\tcblower
+  a) $f^{-1}(x) = \frac12 x + \frac52$ \quad b) ambos valem $x$.
+\end{exercicio}
+
+% q1610
+\begin{exercicio}[Noções da Matemática]
+  Seja a função $f$, invertível, de $\mathbb{R} - \left\{\frac32\right\}$ em
+  $\mathbb{R} - \left\{\frac12\right\}$, tal que $f(x) = \dfrac{x + 2}{2x - 3}$. Determine $f^{-1}$.
+\tcblower
+  $f^{-1}\colon \mathbb{R} - \left\{\frac12\right\} \to \mathbb{R} - \left\{\frac32\right\}$,
+  \ $f^{-1}(x) = \dfrac{3x + 2}{2x - 1}$.
+\end{exercicio}
+
+% q1583
+\begin{exercicio}[Noções da Matemática]
+  Seja $f(x) = \dfrac{1 - x}{1 + x}$. Determine $f\{f[f(x)]\}$.
+\tcblower
+  $f(f(x)) = \dfrac{1 - \frac{1-x}{1+x}}{1 + \frac{1-x}{1+x}} = \dfrac{2x}{2} = x$, logo
+  $f\{f[f(x)]\} = f(x) = \dfrac{1 - x}{1 + x}$.
+\end{exercicio}
+
+% q1611
+\begin{exercicio}[Noções da Matemática]
+  Para a função polinomial do 1º grau, de $\mathbb{R}$ em $\mathbb{R}$, definida por
+  $f(x) = ax + b$, $a \neq 0$, determine $a$ e $b$ sabendo que $f = f^{-1}$.
+\tcblower
+  $f^{-1}(x) = \frac{x - b}{a}$. Igualando a $ax + b$: $a = \frac1a$ e $b = -\frac{b}{a}$.
+  Logo $a = 1$ e $b = 0$, ou $a = -1$ e $b$ qualquer.
+\end{exercicio}
