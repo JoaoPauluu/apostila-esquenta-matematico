@@ -1,0 +1,98 @@
+\chapter{Funções e seus Gráficos}
+
+\begin{objetivos}
+  \begin{itemize}
+    \item entender o conceito de função como uma relação entre grandezas;
+    \item reconhecer e esboçar gráficos de funções afins e quadráticas;
+    \item interpretar informações a partir de um gráfico.
+  \end{itemize}
+\end{objetivos}
+
+\section{O conceito de função}
+
+\begin{definicao}[Função]
+  Sejam $A$ e $B$ conjuntos não vazios. Uma \emph{função} $f\colon A \to B$ é uma
+  regra que associa a \textbf{cada} elemento $x \in A$ um \textbf{único} elemento
+  $f(x) \in B$. O conjunto $A$ é o \emph{domínio} e $B$ é o \emph{contradomínio}.
+\end{definicao}
+
+\begin{exemplo}
+  O preço $P$ pago por $x$ litros de combustível a R\$\,6{,}00 o litro é dado por
+  $P(x) = 6x$. Quanto custam 15 litros?
+  \begin{resolucao}
+    Basta calcular $P(15) = 6 \cdot 15 = 90$. Portanto, 15 litros custam R\$\,90{,}00.
+  \end{resolucao}
+\end{exemplo}
+
+\section{Função afim e função quadrática}
+
+\subsection{Função afim}
+Uma função $f(x) = ax + b$, com $a \neq 0$, tem como gráfico uma reta. O coeficiente
+$a$ indica a inclinação e $b$ é o ponto onde a reta corta o eixo $y$.
+
+\subsection{Função quadrática}
+
+\begin{teorema}[Vértice da parábola]
+  O gráfico de $f(x) = ax^2 + bx + c$, com $a \neq 0$, é uma parábola cujo vértice é
+  \formula{V = \left(-\frac{b}{2a},\; -\frac{\Delta}{4a}\right), \qquad \Delta = b^2 - 4ac.}
+\end{teorema}
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[esquenta, xmin=-3.2, xmax=4.2, ymin=-2.5, ymax=5.5,
+        legend style={font=\sffamily\small, draw=none, fill=cinzaclaro,
+          at={(0.02,0.98)}, anchor=north west}]
+      \addplot[domain=-3:4, secundaria] {x^2 - 2*x - 1};
+      \addlegendentry{$f(x) = x^2 - 2x - 1$}
+      \addplot[domain=-3:4, destaque] {0.5*x + 1};
+      \addlegendentry{$g(x) = \tfrac{1}{2}x + 1$}
+      \addplot[only marks, mark=*, mark size=2.8pt, primaria] coordinates {(1,-2)};
+      \node[anchor=north west, font=\sffamily\small, text=primaria] at (axis cs:1,-2) {$V(1,-2)$};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Uma parábola e uma reta no mesmo plano cartesiano.}
+\end{figure}
+
+\subsubsection{Concavidade} Se $a > 0$ a parábola tem concavidade voltada para
+cima; se $a < 0$, para baixo.
+
+\begin{dica}[Dica de estudo]
+  Antes de esboçar uma parábola, encontre três informações: a concavidade (sinal de
+  $a$), o vértice e o ponto onde ela corta o eixo $y$, que é $(0, c)$.
+\end{dica}
+
+\section{Exercícios}
+
+\begin{exercicio}
+  Determine o vértice da parábola $y = x^2 - 6x + 5$ e diga se ele é ponto de mínimo
+  ou de máximo.
+  \linhas{3}
+  \begin{solucao}
+    $x_V = -\frac{-6}{2} = 3$ e $y_V = 9 - 18 + 5 = -4$. Como $a = 1 > 0$, o vértice
+    $V(3,-4)$ é ponto de mínimo.
+  \end{solucao}
+\end{exercicio}
+
+\begin{exercicio}[Desafio]
+  Um retângulo tem perímetro $20$\,cm. Quais devem ser suas dimensões para que a
+  área seja a maior possível?
+
+  \begin{alternativas}
+    \item $2$\,cm $\times$ $8$\,cm
+    \item $4$\,cm $\times$ $6$\,cm
+    \item $5$\,cm $\times$ $5$\,cm
+  \end{alternativas}
+  \begin{solucao}
+    Se os lados são $x$ e $10-x$, a área é $A(x) = x(10-x) = -x^2 + 10x$, cujo
+    vértice está em $x = 5$. Alternativa (C).
+  \end{solucao}
+\end{exercicio}
+
+\begin{resumo}
+  \begin{itemize}
+    \item Uma função associa a cada elemento do domínio um único elemento do contradomínio.
+    \item O gráfico da função afim é uma reta; o da quadrática, uma parábola.
+    \item O vértice da parábola é $\left(-\frac{b}{2a}, -\frac{\Delta}{4a}\right)$.
+  \end{itemize}
+\end{resumo}
