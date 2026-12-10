@@ -1,0 +1,612 @@
+% =====================================================================
+%  Capítulo 5 — Funções elementares
+%  Exercícios: todos do banco de questões (ids anotados em comentário).
+% =====================================================================
+\chapter{Funções Elementares}
+
+\begin{objetivos}
+  \begin{itemize}
+    \item interpretar o coeficiente angular como taxa de variação e escrever equações de retas;
+    \item encontrar vértice, máximos e mínimos de funções quadráticas;
+    \item reconhecer o comportamento de polinômios, funções racionais, módulo e raiz;
+    \item operar com exponenciais e logaritmos e resolver equações e inequações com eles.
+  \end{itemize}
+\end{objetivos}
+
+\section{Por que estas funções?}
+
+\begin{motivacao}
+  A trajetória de uma bola chutada é uma parábola; o lucro de um pequeno negócio costuma
+  ter um preço ``ótimo'' que o maximiza; a dívida do cartão de crédito cresce de forma
+  exponencial; o carbono 14 de um fóssil decai exponencialmente; e as escalas Richter,
+  de decibéis e de pH são logarítmicas. Com meia dúzia de famílias de funções descreve-se
+  uma quantidade enorme de fenômenos.
+\end{motivacao}
+
+\begin{nocalculo}
+  Estas são as funções que você vai derivar e integrar durante todo o Cálculo~I.
+  O coeficiente angular da reta vira a \emph{derivada}; o vértice da parábola é o primeiro
+  exemplo de \emph{otimização}; as assíntotas viram \emph{limites no infinito}; e o
+  número $e$, que aparece aqui nos juros compostos, é a base da única exponencial que é
+  igual à própria derivada.
+\end{nocalculo}
+
+\section{Função afim}
+
+\begin{definicao}[Função afim]
+  $f(x) = ax + b$, com $a, b \in \mathbb{R}$. O gráfico é uma reta; $b = f(0)$ é o
+  \textbf{coeficiente linear} (onde a reta corta o eixo $y$) e $a$ é o
+  \textbf{coeficiente angular}.
+\end{definicao}
+
+\begin{propriedade}[Coeficiente angular como taxa de variação]
+  Para quaisquer $x_1 \neq x_2$,
+  \[
+    a = \frac{f(x_2) - f(x_1)}{x_2 - x_1} = \frac{\Delta y}{\Delta x}.
+  \]
+  Ou seja, $a$ diz quanto $y$ varia para cada unidade a mais em $x$.
+  Se $a > 0$ a função é crescente; se $a < 0$, decrescente.
+\end{propriedade}
+
+\begin{center}
+  \begin{tikzpicture}[font=\sffamily\small]
+    \begin{axis}[esquenta, width=6.5cm, height=5cm, xmin=-0.8, xmax=5, ymin=-0.5, ymax=5.5,
+                 xtick=\empty, ytick=\empty]
+      \addplot[domain=-0.5:4.8, very thick, primaria] {0.8*x + 1};
+      \draw[corAtencao, thick] (axis cs:1,1.8) -- (axis cs:4,1.8) -- (axis cs:4,4.2);
+      \node[below, corAtencao] at (axis cs:2.5,1.8) {$\Delta x$};
+      \node[right, corAtencao] at (axis cs:4,3) {$\Delta y$};
+      \fill[primaria] (axis cs:0,1) circle (2pt) node[left] {$b$};
+    \end{axis}
+  \end{tikzpicture}
+\end{center}
+
+\begin{teorema}[Equação da reta]
+  A reta que passa por $(x_0, y_0)$ com coeficiente angular $m$ é
+  \[
+    y - y_0 = m(x - x_0) \qquad \text{(forma ponto-inclinação).}
+  \]
+  Duas retas de coeficientes $m_1$ e $m_2$ são \textbf{paralelas} se $m_1 = m_2$ e
+  \textbf{perpendiculares} se $m_1 \cdot m_2 = -1$.
+\end{teorema}
+
+\begin{exemplo}[Reta por dois pontos]
+  Encontre a reta que passa por $A(1, 3)$ e $B(4, 9)$ e a perpendicular a ela por $A$.
+  \begin{resolucao}
+    $m = \frac{9 - 3}{4 - 1} = 2$, logo $y - 3 = 2(x - 1)$, isto é, $y = 2x + 1$.
+    A perpendicular tem $m' = -\frac12$: \ $y - 3 = -\frac12(x - 1)$, ou $y = -\frac12 x + \frac72$.
+  \end{resolucao}
+\end{exemplo}
+
+\section{Função quadrática}
+
+\begin{definicao}[Função quadrática]
+  $f(x) = ax^2 + bx + c$, com $a \neq 0$. O gráfico é uma \textbf{parábola}, com
+  concavidade para cima se $a > 0$ e para baixo se $a < 0$.
+\end{definicao}
+
+Completando o quadrado (Capítulo~2), obtemos a \textbf{forma canônica}
+\[
+  f(x) = a(x - x_V)^2 + y_V,
+  \qquad
+  x_V = -\frac{b}{2a}, \quad y_V = -\frac{\Delta}{4a}.
+\]
+
+\begin{propriedade}[Vértice, máximo e mínimo]
+  O ponto $V(x_V, y_V)$ é o \textbf{vértice}. Se $a > 0$, $y_V$ é o valor
+  \textbf{mínimo} de $f$; se $a < 0$, é o valor \textbf{máximo}. A reta $x = x_V$ é o eixo
+  de simetria, e $x_V$ é a média das raízes, quando elas existem.
+\end{propriedade}
+
+\begin{center}
+  \begin{tikzpicture}[font=\sffamily\small]
+    \begin{axis}[esquenta, width=6.5cm, height=5cm, xmin=-1.2, xmax=5.2, ymin=-1.5, ymax=5,
+                 xtick={0,4}, ytick=\empty]
+      \addplot[domain=-0.6:4.6, very thick, primaria] {-(x-2)^2 + 4};
+      \addplot[dashed, cinza] coordinates {(2,-1.5) (2,4)};
+      \fill[corAtencao] (axis cs:2,4) circle (2.5pt) node[above right] {$V$ (máximo)};
+    \end{axis}
+  \end{tikzpicture}
+\end{center}
+
+\begin{exemplo}[Lucro máximo]
+  Uma doceria vende brigadeiros a $p$ reais cada e, nesse preço, vende $200 - 40p$ unidades
+  por dia. Qual preço maximiza o faturamento?
+  \begin{resolucao}
+    $R(p) = p(200 - 40p) = -40p^2 + 200p$. Como $a < 0$, há máximo em
+    $p_V = -\frac{200}{2 \cdot (-40)} = 2{,}50$. O faturamento máximo é
+    $R(2{,}5) = 2{,}5 \cdot 100 = 250$ reais.
+  \end{resolucao}
+\end{exemplo}
+
+\section{Polinômios, racionais, módulo e raiz}
+
+\subsection{Funções polinomiais}
+
+Para $|x|$ grande, um polinômio se comporta como seu \textbf{termo de maior grau}:
+$2x^3 - 5x^2 + 7$ ``parece'' $2x^3$ longe da origem. Isso define o que acontece nas
+extremidades do gráfico.
+
+\begin{propriedade}[Multiplicidade das raízes]
+  Se $(x - r)^k$ é um fator de $P(x)$, dizemos que $r$ tem multiplicidade $k$.
+  \begin{itemize}
+    \item $k$ ímpar: o gráfico \textbf{atravessa} o eixo $x$ em $r$;
+    \item $k$ par: o gráfico \textbf{toca e volta}, sem trocar de sinal.
+  \end{itemize}
+\end{propriedade}
+
+\begin{center}
+  \begin{tikzpicture}[font=\sffamily\small]
+    \begin{axis}[esquenta, width=7cm, height=5cm, xmin=-2.6, xmax=3, ymin=-4, ymax=6,
+                 xtick={-2,1}, ytick=\empty]
+      \addplot[domain=-2.4:2.7, samples=80, very thick, primaria] {(x+2)*(x-1)^2};
+      \node[primaria] at (axis cs:-0.3,4.9) {$P(x) = (x + 2)(x - 1)^2$};
+    \end{axis}
+  \end{tikzpicture}
+\end{center}
+
+\noindent Em $x = -2$ (multiplicidade 1) o gráfico cruza o eixo; em $x = 1$
+(multiplicidade 2) só encosta.
+
+\subsection{Funções racionais e assíntotas}
+
+Uma função racional é um quociente de polinômios, como $f(x) = \dfrac{1}{x}$. Perto de
+um zero do denominador os valores ``explodem'' (\textbf{assíntota vertical}); para $|x|$
+muito grande eles podem se aproximar de um valor fixo (\textbf{assíntota horizontal}).
+
+\begin{exemplo}[Assíntotas de forma intuitiva]
+  Analise $f(x) = \dfrac{2x + 1}{x - 1}$.
+  \begin{resolucao}
+    Em $x = 1$ o denominador se anula e o numerador vale $3$: há assíntota vertical $x = 1$.
+    Para $x$ enorme, $f(x) \approx \frac{2x}{x} = 2$: assíntota horizontal $y = 2$.
+    \begin{center}
+      \begin{tikzpicture}[font=\sffamily\small]
+        \begin{axis}[esquenta, width=6.5cm, height=5cm, xmin=-4, xmax=6, ymin=-5, ymax=9,
+                     xtick={1}, ytick={2}]
+          \addplot[domain=-4:0.6, samples=60, very thick, primaria] {(2*x+1)/(x-1)};
+          \addplot[domain=1.4:6, samples=60, very thick, primaria] {(2*x+1)/(x-1)};
+          \addplot[dashed, corAtencao] coordinates {(1,-5) (1,9)};
+          \addplot[dashed, corAtencao] coordinates {(-4,2) (6,2)};
+        \end{axis}
+      \end{tikzpicture}
+    \end{center}
+  \end{resolucao}
+\end{exemplo}
+
+\subsection{Módulo e raiz quadrada}
+
+\begin{center}
+  \begin{tikzpicture}[font=\sffamily\small]
+    \begin{axis}[esquenta, width=5.2cm, height=4.4cm, xmin=-3, xmax=3, ymin=-0.5, ymax=3,
+                 xtick={-2,...,2}, ytick={1,2}, title={$y = |x|$}]
+      \addplot[very thick, primaria, sharp plot] coordinates {(-2.8,2.8) (0,0) (2.8,2.8)};
+    \end{axis}
+  \end{tikzpicture}\hspace{8mm}
+  \begin{tikzpicture}[font=\sffamily\small]
+    \begin{axis}[esquenta, width=5.2cm, height=4.4cm, xmin=-0.5, xmax=5, ymin=-0.5, ymax=2.6,
+                 xtick={1,4}, ytick={1,2}, title={$y = \sqrt{x}$}]
+      \addplot[domain=0:4.8, samples=80, very thick, secundaria] {sqrt(x)};
+    \end{axis}
+  \end{tikzpicture}
+\end{center}
+
+O módulo $|x|$ é a \textbf{distância} de $x$ até $0$; por isso $|x| \geq 0$ e
+$\sqrt{x^2} = |x|$. O Apêndice~B traz equações e inequações modulares. A raiz quadrada
+$\sqrt{x}$ só existe para $x \geq 0$ e é a inversa de $x^2$ restrita a $x \geq 0$.
+
+\section{Função exponencial}
+
+\begin{definicao}[Função exponencial]
+  $f(x) = a^x$, com $a > 0$ e $a \neq 1$. Seu domínio é $\mathbb{R}$ e sua imagem é
+  $(0, +\infty)$: uma exponencial \textbf{nunca} é zero nem negativa.
+  É crescente se $a > 1$ e decrescente se $0 < a < 1$.
+\end{definicao}
+
+\begin{center}
+  \begin{tikzpicture}[font=\sffamily\small]
+    \begin{axis}[esquenta, width=7cm, height=5cm, xmin=-3, xmax=3, ymin=-0.5, ymax=6,
+                 xtick={-2,...,2}, ytick={1,2,4}]
+      \addplot[domain=-3:2.6, samples=60, very thick, primaria] {2^x};
+      \addplot[domain=-2.6:3, samples=60, very thick, secundaria] {0.5^x};
+      \node[primaria] at (axis cs:2.1,5.4) {$2^x$};
+      \node[secundaria] at (axis cs:-2.1,5.4) {$\left(\frac12\right)^x$};
+    \end{axis}
+  \end{tikzpicture}
+\end{center}
+
+\begin{propriedade}[Propriedades das potências]
+  $a^{x} a^{y} = a^{x+y}$, \quad $\dfrac{a^x}{a^y} = a^{x-y}$, \quad
+  $(a^x)^y = a^{xy}$, \quad $a^0 = 1$. Além disso, $a^x = a^y \iff x = y$.
+\end{propriedade}
+
+\subsection{O número $e$ e os juros compostos}
+
+Um capital $C$ aplicado a juros compostos de taxa $i$ por período vale $C(1 + i)^n$
+após $n$ períodos. Imagine $100\%$ ao ano, capitalizados $n$ vezes por ano, cada vez com
+taxa $\frac1n$. Um real vira
+\begin{center}
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{ccccccc}
+    \cabtab \cab{$n$} & \cab{1} & \cab{2} & \cab{12} & \cab{365} & \cab{8760} & \cab{$\to \infty$} \\
+    $\left(1 + \frac1n\right)^n$ & $2$ & $2{,}25$ & $2{,}613$ & $2{,}7146$ & $2{,}7181$ & $e \approx 2{,}71828$ \\
+  \end{tabular}
+\end{center}
+O valor se estabiliza em um número irracional chamado $e$, a base dos logaritmos naturais.
+
+\section{Logaritmos}
+
+\begin{definicao}[Logaritmo]
+  Para $a > 0$, $a \neq 1$ e $b > 0$:
+  \[
+    \log_a b = x \iff a^x = b.
+  \]
+  O logaritmo é \textbf{o expoente} que se deve dar à base $a$ para obter $b$.
+  Notações: $\log b = \log_{10} b$ e $\ln b = \log_e b$.
+\end{definicao}
+
+\begin{propriedade}[Propriedades operatórias]
+  Para $b, c > 0$:
+  \begin{align*}
+    \log_a(bc) &= \log_a b + \log_a c &
+    \log_a\left(\frac{b}{c}\right) &= \log_a b - \log_a c \\
+    \log_a(b^n) &= n \log_a b &
+    \log_a b &= \frac{\log_c b}{\log_c a} \quad \text{(mudança de base)}
+  \end{align*}
+\end{propriedade}
+
+\begin{exemplo}[Usando as propriedades]
+  Sabendo que $\log 2 \approx 0{,}30$ e $\log 3 \approx 0{,}48$, calcule $\log 12$ e $\log_2 3$.
+  \begin{resolucao}
+    $\log 12 = \log(2^2 \cdot 3) = 2 \cdot 0{,}30 + 0{,}48 = 1{,}08$. \quad
+    $\log_2 3 = \dfrac{\log 3}{\log 2} \approx \dfrac{0{,}48}{0{,}30} = 1{,}6$.
+  \end{resolucao}
+\end{exemplo}
+
+A função $g(x) = \log_a x$, de domínio $(0, +\infty)$, é a \textbf{inversa} de $a^x$:
+seu gráfico é o reflexo do gráfico da exponencial na reta $y = x$ (veja o Capítulo~4).
+
+\section{Equações e inequações exponenciais e logarítmicas}
+
+\begin{exemplo}[Mesma base]
+  Resolva $4^{x} = 8^{x - 1}$.
+  \begin{resolucao}
+    $2^{2x} = 2^{3x - 3} \iff 2x = 3x - 3 \iff x = 3$.
+  \end{resolucao}
+\end{exemplo}
+
+\begin{exemplo}[Bases diferentes: use logaritmo]
+  Em quanto tempo um capital dobra a $1\%$ ao mês? (Use $\log 2 \approx 0{,}301$ e $\log 1{,}01 \approx 0{,}0043$.)
+  \begin{resolucao}
+    $1{,}01^n = 2 \iff n = \dfrac{\log 2}{\log 1{,}01} \approx \dfrac{0{,}301}{0{,}0043} \approx 70$ meses.
+  \end{resolucao}
+\end{exemplo}
+
+\begin{atencao}[Inequações e base menor que 1]
+  Como $a^x$ e $\log_a x$ são \textbf{decrescentes} quando $0 < a < 1$, comparar os
+  expoentes (ou os logaritmandos) \textbf{inverte} a desigualdade:
+  $\left(\frac12\right)^x > \left(\frac12\right)^3 \iff x < 3$.
+  E em equações logarítmicas, confira sempre que os logaritmandos são positivos.
+\end{atencao}
+
+\begin{curiosidade}[Escalas logarítmicas]
+  Na escala Richter, um terremoto de magnitude 7 libera cerca de $10^{1{,}5} \approx 32$
+  vezes mais energia que um de magnitude 6. Nos decibéis, $+10$\,dB significam um som
+  $10$ vezes mais intenso. E um suco de pH 3 é $10$ vezes mais ácido que um de pH 4.
+  Escalas logarítmicas ``comprimem'' grandezas que variam em muitas ordens de grandeza.
+\end{curiosidade}
+
+\begin{erroscomuns}
+  \erro{$\log(a + b) = \log a + \log b$}{$\log(ab) = \log a + \log b$}
+  \erro{$\log_a b \cdot \log_a c = \log_a(b + c)$}{não há regra para o produto de logaritmos}
+  \erro{$\dfrac{\log b}{\log c} = \log\dfrac{b}{c}$}{$\dfrac{\log b}{\log c} = \log_c b$}
+  \erro{$2^x \cdot 3^x = 6^{2x}$}{$2^x \cdot 3^x = 6^x$}
+  \erro{$a^x$ pode ser negativo}{$a^x > 0$ para todo $x$}
+  \erro{vértice em $x = \frac{b}{2a}$}{$x_V = -\frac{b}{2a}$}
+  \erro{retas perpendiculares: $m_1 = -m_2$}{$m_1 \cdot m_2 = -1$}
+\end{erroscomuns}
+
+\begin{resumo}
+  \begin{itemize}
+    \item Afim: $a = \frac{\Delta y}{\Delta x}$; reta: $y - y_0 = m(x - x_0)$; perpendiculares: $m_1 m_2 = -1$.
+    \item Quadrática: vértice $\left(-\frac{b}{2a},\, -\frac{\Delta}{4a}\right)$, mínimo se $a > 0$ e máximo se $a < 0$.
+    \item Polinômios: multiplicidade ímpar atravessa, par encosta. Racionais: assíntotas onde o denominador zera e no infinito.
+    \item $a^x > 0$; $\log_a b = x \iff a^x = b$; $\log$ do produto é soma, do quociente é diferença, da potência é produto.
+    \item Base entre 0 e 1 inverte inequações exponenciais e logarítmicas.
+  \end{itemize}
+\end{resumo}
+
+\section{Exercícios}
+
+% q6593
+\begin{exercicio}[Enem 2024]
+  Uma empresa produz mochilas escolares sob encomenda. Essa empresa tem um custo total de
+  produção, composto por um custo fixo, que não depende do número de mochilas, mais um custo
+  variável, que é proporcional ao número de mochilas produzidas. O custo total cresce de
+  forma linear, e a tabela apresenta esse custo para três quantidades de mochilas produzidas.
+  \begin{center}
+    \begin{tabular}{cccc}
+      \cabtab \cab{Quantidade de mochilas} & \cab{30} & \cab{50} & \cab{100} \\
+      Custo total (R\$) & 1\,050,00 & 1\,650,00 & 3\,150,00 \\
+    \end{tabular}
+  \end{center}
+  O custo total, em real, para a produção de 80 mochilas será
+  \begin{alternativas*}
+    \item 2\,400,00. \item 2\,520,00. \item 2\,550,00. \item 2\,700,00. \item 2\,800,00.
+  \end{alternativas*}
+\tcblower
+  (C) Taxa: $\frac{1650 - 1050}{50 - 30} = 30$ por mochila; custo fixo $1050 - 900 = 150$.
+  $C(80) = 150 + 30 \cdot 80 = 2550$.
+\end{exercicio}
+
+% q2209
+\begin{exercicio}[Noções da Matemática]
+  Determine a equação da reta que passa pelo ponto $A(3;\,-4)$ e cujo coeficiente angular é
+  igual a $-\dfrac{1}{3}$.
+\tcblower
+  $y + 4 = -\frac13(x - 3) \Rightarrow y = -\frac13 x - 3$.
+\end{exercicio}
+
+% q3018
+\begin{exercicio}[Noções da Matemática]
+  Dê a equação da reta que é perpendicular à reta de equação $x - 3y + 2 = 0$ no ponto onde
+  esta corta a bissetriz dos quadrantes ímpares.
+\tcblower
+  Com $y = x$: $x - 3x + 2 = 0 \Rightarrow (1, 1)$. A reta dada tem $m = \frac13$; a
+  perpendicular, $m = -3$: $y - 1 = -3(x - 1)$, ou $3x + y - 4 = 0$.
+\end{exercicio}
+
+% q5901
+\begin{exercicio}[Enem 2023]
+  Analisando as vendas de uma empresa, o gerente concluiu que o montante diário arrecadado,
+  em milhar de real, poderia ser calculado pela expressão $V(x) = \dfrac{x^2}{4} - 10x + 105$,
+  em que os valores de $x$ representam os dias do mês, variando de 1 a 30.
+
+  Um dos fatores para avaliar o desempenho mensal da empresa é verificar qual é o menor
+  montante diário $V_0$ arrecadado ao longo do mês e classificar o desempenho conforme as
+  categorias apresentadas a seguir, em que as quantidades estão expressas em milhar de real.
+  \begin{itemize}
+    \item Ótimo: $V_0 \geq 24$
+    \item Bom: $20 \leq V_0 < 24$
+    \item Normal: $10 \leq V_0 < 20$
+    \item Ruim: $4 \leq V_0 < 10$
+    \item Péssimo: $V_0 < 4$
+  \end{itemize}
+  No caso analisado, qual seria a classificação do desempenho da empresa?
+  \begin{alternativas*}
+    \item Ótimo. \item Bom. \item Normal. \item Ruim. \item Péssimo.
+  \end{alternativas*}
+\tcblower
+  (D) $x_V = -\frac{-10}{2 \cdot \frac14} = 20$ e $V(20) = 100 - 200 + 105 = 5$: ruim.
+\end{exercicio}
+
+% q6547
+\begin{exercicio}[Enem 2022]
+  Ao analisar os dados de uma epidemia em uma cidade, peritos obtiveram um modelo que avalia
+  a quantidade de pessoas infectadas a cada mês, ao longo de um ano. O modelo é dado por
+  $p(t) = -t^2 + 10t + 24$, sendo $t$ um número natural, variando de 1 a 12, que representa
+  os meses do ano, e $p(t)$ a quantidade de pessoas infectadas no mês $t$ do ano. Para tentar
+  diminuir o número de infectados no próximo ano, a Secretaria Municipal de Saúde decidiu
+  intensificar a propaganda oficial sobre os cuidados com a epidemia. Foram apresentadas
+  cinco propostas (I, II, III, IV e V), com diferentes períodos de intensificação das propagandas:
+  \begin{itemize}
+    \item I: $1 \leq t \leq 2$; \quad II: $3 \leq t \leq 4$; \quad III: $5 \leq t \leq 6$;
+    \quad IV: $7 \leq t \leq 9$; \quad V: $10 \leq t \leq 12$.
+  \end{itemize}
+  A sugestão dos peritos é que seja escolhida a proposta cujo período de intensificação da
+  propaganda englobe o mês em que, segundo o modelo, há a maior quantidade de infectados.
+  A sugestão foi aceita.
+
+  A proposta escolhida foi a
+  \begin{alternativas*}
+    \item I. \item II. \item III. \item IV. \item V.
+  \end{alternativas*}
+\tcblower
+  (C) O máximo ocorre no vértice, $t_V = -\frac{10}{2 \cdot (-1)} = 5$, que está em III.
+\end{exercicio}
+
+% q5724 (figura redesenhada a partir do gráfico do banco)
+\begin{exercicio}[Noções da Matemática]
+  Temos, abaixo, o gráfico de um polinômio de grau 4 e coeficientes reais. Determine o polinômio.
+  \begin{center}
+    \begin{tikzpicture}[font=\sffamily\small]
+      \begin{axis}[esquenta, width=6.5cm, height=5.2cm, xmin=-2.8, xmax=2.2, ymin=-13, ymax=6,
+                   xtick={-2,1}, ytick={-10}]
+        \addplot[domain=-2.45:1.9, samples=100, very thick, primaria] {5*(x+2)*(x-1)^3};
+        \fill[primaria] (axis cs:0,-10) circle (2pt);
+      \end{axis}
+    \end{tikzpicture}
+  \end{center}
+  \emph{Observação:} o gráfico cruza o eixo $x$ em $x = -2$ e em $x = 1$, onde ``achata''
+  (como $x^3$ faz na origem), e corta o eixo $y$ em $-10$.
+\tcblower
+  Raiz simples em $-2$ e raiz tripla em $1$: $P(x) = k(x + 2)(x - 1)^3$. Como $P(0) = -2k = -10$,
+  $k = 5$ e $P(x) = 5x^4 - 5x^3 - 15x^2 + 25x - 10$.
+\end{exercicio}
+
+% q1592
+\begin{exercicio}[Noções da Matemática]
+  Seja a função real definida por $f(x) = \dfrac{|x|}{x}$.
+  \begin{itens}(3)
+    \task Determine $f(-2)$ e $f(2)$.
+    \task Determine $D(f)$.
+    \task Construa o gráfico de $f$.
+  \end{itens}
+\tcblower
+  a) $-1$ e $1$ \quad b) $\mathbb{R}^*$ \quad c) $y = -1$ para $x < 0$ e $y = 1$ para $x > 0$
+  (sem ponto em $x = 0$).
+\end{exercicio}
+
+% q6874
+\begin{exercicio}[Enem PPL 2023]
+  Um tipo de célula se reproduz constantemente por divisão celular, triplicando sua
+  quantidade a cada duas horas, sob condições ideais de proliferação. Suponha uma quantidade
+  inicial $Q_0$ dessas células sob as condições ideais de proliferação durante um certo período.
+
+  Qual a representação algébrica da quantidade $Q$ dessas células em função do tempo $t$,
+  em hora, nesse período?
+  \begin{alternativas*}
+    \item $Q(t) = Q_0 \cdot 3^t$ \item $Q(t) = Q_0 \cdot 3^{2t}$ \item $Q(t) = Q_0 \cdot 2^{\frac{t}{3}}$
+    \item $Q(t) = Q_0 \cdot 3^{\frac{t}{2}}$ \item $Q(t) = Q_0 \cdot 3^{\frac{t}{2} - 1}$
+  \end{alternativas*}
+\tcblower
+  (D) A cada 2 horas multiplica-se por 3; em $t$ horas há $\frac{t}{2}$ triplicações.
+\end{exercicio}
+
+% q4162
+\begin{exercicio}[Noções da Matemática]
+  Resolva as inequações:
+  \begin{itens}(2)
+    \task $3^{3x+2} < 3^{2x+3}$
+    \task $(0{,}3)^{x-1} < (0{,}3)^{2x}$
+    \task $\left(\dfrac18\right)^x > \sqrt[3]{4}$
+    \task $\left(\dfrac57\right)^{x^2} \leq \left(\dfrac{49}{25}\right)^{6-4x}$
+    \task $2^{\frac{x+1}{x-1}} \geq \sqrt2$
+  \end{itens}
+\tcblower
+  a) $x < 1$ \quad b) $x < -1$ \quad c) $x < -\frac29$ \quad d) $x \leq 2$ ou $x \geq 6$
+  \quad e) $x \leq -3$ ou $x > 1$
+\end{exercicio}
+
+% q3260
+\begin{exercicio}[Noções da Matemática]
+  Resolva as equações:
+  \begin{itens}(1)
+    \task $2^{3x} + 2^{3x+1} + 2^{3x+2} = 14\sqrt2$
+    \task $5^{2x} - 4 \cdot 5^{x+1} = 5^3$
+    \task $3^{4\sqrt{x}} - 4 \cdot 3^{\sqrt{4x}} + 3 = 0$
+  \end{itens}
+\tcblower
+  a) $\left\{\frac12\right\}$ (fatore $2^{3x}$) \quad
+  b) $\{2\}$ (faça $y = 5^x$) \quad
+  c) $\left\{0;\,\frac14\right\}$ (faça $y = 3^{2\sqrt{x}}$)
+\end{exercicio}
+
+% q6438
+\begin{exercicio}[Enem 2020]
+  Enquanto um ser está vivo, a quantidade de carbono 14 nele existente não se altera.
+  Quando ele morre, essa quantidade vai diminuindo. Sabe-se que a meia-vida do carbono 14
+  é de 5\,730 anos, ou seja, num fóssil de um organismo que morreu há 5\,730 anos haverá
+  metade do carbono 14 que existia quando ele estava vivo. Assim, cientistas e arqueólogos
+  usam a seguinte fórmula para saber a idade de um fóssil encontrado:
+  $Q(t) = Q_0 \cdot 2^{-\frac{t}{5730}}$ em que $t$ é o tempo, medido em ano, $Q(t)$ é a
+  quantidade de carbono 14 medida no instante $t$ e $Q_0$ é a quantidade de carbono 14 no
+  ser vivo correspondente.
+
+  Um grupo de arqueólogos, numa de suas expedições, encontrou 5 fósseis de espécies
+  conhecidas e mediram a quantidade de carbono 14 neles existente. Na tabela temos esses
+  valores juntamente com a quantidade de carbono 14 nas referidas espécies vivas.
+  \begin{center}
+    \begin{tabular}{ccc}
+      \cabtab \cab{Fóssil} & \cab{$Q_0$} & \cab{$Q(t)$} \\
+      1 & 128 & 32 \\ 2 & 256 & 8 \\ 3 & 512 & 64 \\ 4 & 1\,024 & 512 \\ 5 & 2\,048 & 128 \\
+    \end{tabular}
+  \end{center}
+  O fóssil mais antigo encontrado nessa expedição foi
+  \begin{alternativas*}
+    \item 1. \item 2. \item 3. \item 4. \item 5.
+  \end{alternativas*}
+\tcblower
+  (B) $\frac{Q_0}{Q} = 2^{t/5730}$: as razões são $4, 32, 8, 2, 16$. A maior ($32 = 2^5$,
+  cinco meias-vidas) é a do fóssil 2.
+\end{exercicio}
+
+% q3785
+\begin{exercicio}[Noções da Matemática]
+  Calcule o valor de $\log_{\frac12}32 + \log_{10}0{,}001 - \log_{0{,}1}10\sqrt{10}$.
+\tcblower
+  $-5 + (-3) - \left(-\frac32\right) = -\frac{13}{2}$.
+\end{exercicio}
+
+% q3375
+\begin{exercicio}[Noções da Matemática]
+  Sendo $\log 2 = 0{,}301$ e $\log 3 = 0{,}477$, calcule:
+  \begin{itens}(2)
+    \task $\log 5$
+    \task $\log 72$
+    \task $\log 1200$
+    \task $\dfrac{\log\sqrt{240} + \log\sqrt{27}}{\log 15}$
+  \end{itens}
+\tcblower
+  a) $0{,}699$ \quad b) $1{,}857$ \quad c) $3{,}079$ \quad d) $1{,}620$
+\end{exercicio}
+
+% q3793
+\begin{exercicio}[Noções da Matemática]
+  Resolva a equação $\log_3 2 + \log_3(x + 1) = 1$.
+\tcblower
+  $\log_3[2(x + 1)] = 1 \Rightarrow 2x + 2 = 3 \Rightarrow x = \frac12$ (e $x + 1 > 0$ \checkmark).
+\end{exercicio}
+
+% q6376
+\begin{exercicio}[Enem 2019]
+  A \textit{Hydrangea macrophylla} é uma planta com flor azul ou cor-de-rosa, dependendo do
+  pH do solo no qual está plantada. Em solo ácido (ou seja, com pH $< 7$) a flor é azul,
+  enquanto que em solo alcalino (ou seja, com pH $> 7$) a flor é rosa. Considere que a
+  \textit{Hydrangea} cor-de-rosa mais valorizada comercialmente numa determinada região seja
+  aquela produzida em solo com pH inferior a 8. Sabe-se que $\mathrm{pH} = -\log_{10} x$,
+  em que $x$ é a concentração de íon hidrogênio (H$^+$).
+
+  Para produzir a \textit{Hydrangea} cor-de-rosa de maior valor comercial, deve-se preparar
+  o solo de modo que $x$ assuma
+  \begin{alternativas}
+    \item qualquer valor acima de $10^{-8}$.
+    \item qualquer valor positivo inferior a $10^{-7}$.
+    \item valores maiores que 7 e menores que 8.
+    \item valores maiores que 70 e menores que 80.
+    \item valores maiores que $10^{-8}$ e menores que $10^{-7}$.
+  \end{alternativas}
+\tcblower
+  (E) $7 < -\log x < 8 \iff -8 < \log x < -7 \iff 10^{-8} < x < 10^{-7}$.
+\end{exercicio}
+
+% q5904
+\begin{exercicio}[Enem 2023]
+  A exposição a alguns níveis sonoros pode causar lesões auditivas. Por isso, em uma
+  indústria, são adotadas medidas preventivas de acordo com a máquina que o funcionário
+  opera e o nível $N$ de intensidade do som, medido em decibel (dB), a que o operário é
+  exposto, sendo $N = \log_{10} I^{10} - \log_{10} I_0^{10}$, $I$ a intensidade do som e
+  $I_0 = 10^{-12}$ W/m$^2$.
+
+  {\small Disponível em: www.sofisica.com.br. Acesso em: 8 jul. 2015 (adaptado).}
+
+  Quando o som é considerado baixo, ou seja, $N$ = 48 dB ou menos, deve ser utilizada a
+  medida preventiva I. No caso de o som ser moderado, quando $N$ está no intervalo
+  (48 dB, 55 dB), deve ser utilizada a medida preventiva II. Quando o som é moderado alto,
+  que equivale a $N$ no intervalo (55 dB, 80 dB), a medida preventiva a ser usada é a III.
+  Se $N$ estiver no intervalo (80 dB, 115 dB), quando o som é considerado alto, deve ser
+  utilizada a medida preventiva IV. E se o som é considerado muito alto, com $N$ maior que
+  115 dB, deve-se utilizar a medida preventiva V.
+
+  Uma nova máquina, com $I = 8 \times 10^{-8}$ W/m$^2$, foi adquirida e será classificada de
+  acordo com o nível de ruído que produz.
+
+  Considere 0,3 como aproximação para $\log_{10} 2$.
+
+  O funcionário que operará a nova máquina deverá adotar a medida preventiva
+  \begin{alternativas*}
+    \item I. \item II. \item III. \item IV. \item V.
+  \end{alternativas*}
+\tcblower
+  (B) $N = 10\log\frac{I}{I_0} = 10\log(8 \cdot 10^4) = 10(3 \cdot 0{,}3 + 4) = 49$\,dB: moderado.
+\end{exercicio}
+
+% q6586
+\begin{exercicio}[Enem 2024]
+  Em uma região com grande incidência de terremotos, observou-se que dois terremotos
+  ocorridos apresentaram magnitudes $M_1$ e $M_2$, medidos segundo a escala Richter, e
+  liberaram energias iguais a $E_1$ e $E_2$, respectivamente. Entre os estudiosos do assunto,
+  é conhecida uma expressão algébrica relacionando esses valores dada por
+  \[
+    M_2 - M_1 = \frac{2}{3}\, \log\left(\frac{E_2}{E_1}\right)
+  \]
+  Estudos mais abrangentes observaram que o primeiro terremoto apresentou a magnitude
+  $M_1 = 6{,}9$ e a energia liberada foi um décimo da observada no segundo terremoto.
+
+  O valor aproximado da magnitude $M_2$ do segundo terremoto, expresso com uma casa decimal,
+  é igual a
+  \begin{alternativas*}
+    \item 5,4. \item 6,2. \item 7,6. \item 8,2. \item 8,4.
+  \end{alternativas*}
+\tcblower
+  (C) $\frac{E_2}{E_1} = 10$, então $M_2 = 6{,}9 + \frac23 \cdot 1 \approx 7{,}6$.
+\end{exercicio}
