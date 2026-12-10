@@ -1,0 +1,437 @@
+% =====================================================================
+%  Capítulo 2 — Álgebra elementar
+%  Exercícios: todos do banco de questões (ids anotados em comentário).
+% =====================================================================
+\chapter{Álgebra Elementar}
+
+\begin{objetivos}
+  \begin{itemize}
+    \item expandir produtos notáveis e reconhecê-los ``ao contrário'', na hora de fatorar;
+    \item fatorar expressões por fator comum, agrupamento, diferença de quadrados, trinômio quadrado perfeito e cubos;
+    \item simplificar, somar e subtrair frações algébricas, respeitando as condições de existência;
+    \item completar quadrados para reescrever expressões do 2º grau.
+  \end{itemize}
+\end{objetivos}
+
+\section{Por que revisar álgebra?}
+
+\begin{motivacao}
+  Uma loja quer calcular, numa planilha, a área de moldura necessária para quadros de
+  vários tamanhos. Para um quadro de lado $x$ com moldura de largura $2$, a área da moldura é
+  \[
+    (x + 4)^2 - x^2 .
+  \]
+  Quem desenvolve a expressão uma vez descobre que ela vale simplesmente $8x + 16 = 8(x + 2)$:
+  uma fórmula mais curta, mais rápida de digitar e muito menos sujeita a erro. Simplificar
+  \emph{antes} de calcular é uma economia que se repete a cada uso da fórmula.
+\end{motivacao}
+
+\begin{nocalculo}
+  Grande parte dos limites do Cálculo começa com uma expressão do tipo $\frac00$, como
+  $\displaystyle\lim_{x\to3}\frac{x^2-9}{x-3}$. A saída quase sempre é \emph{fatorar e simplificar}:
+  $\frac{x^2-9}{x-3} = x+3$ para $x \neq 3$. E a primeira derivada que você calculará,
+  a de $x^2$, depende de expandir $(x+h)^2 = x^2 + 2xh + h^2$.
+\end{nocalculo}
+
+\section{Produtos notáveis}
+
+Alguns produtos aparecem tanto que vale a pena conhecê-los de cor. Todos saem da
+propriedade distributiva, mas memorizá-los poupa tempo e, principalmente, permite
+reconhecê-los ao contrário.
+
+\begin{propriedade}[Produtos notáveis]
+  Para quaisquer números reais $a$ e $b$:
+  \begin{align*}
+    (a + b)^2 &= a^2 + 2ab + b^2 \\
+    (a - b)^2 &= a^2 - 2ab + b^2 \\
+    (a + b)(a - b) &= a^2 - b^2 \\
+    (a + b)^3 &= a^3 + 3a^2b + 3ab^2 + b^3 \\
+    (a - b)^3 &= a^3 - 3a^2b + 3ab^2 - b^3
+  \end{align*}
+\end{propriedade}
+
+O quadrado da soma tem uma interpretação geométrica simples: um quadrado de lado $a+b$
+se divide em um quadrado de lado $a$, um de lado $b$ e dois retângulos $a \times b$.
+
+\begin{center}
+  \begin{tikzpicture}[font=\sffamily\small,scale=0.9]
+    \fill[primaria!15] (0,0) rectangle (3,3);
+    \fill[secundaria!25] (3,0) rectangle (4.6,3);
+    \fill[secundaria!25] (0,3) rectangle (3,4.6);
+    \fill[destaque!35] (3,3) rectangle (4.6,4.6);
+    \draw[primaria,line width=0.8pt] (0,0) rectangle (4.6,4.6);
+    \draw[primaria,line width=0.6pt] (3,0) -- (3,4.6) (0,3) -- (4.6,3);
+    \node at (1.5,1.5) {$a^2$};
+    \node at (3.8,1.5) {$ab$};
+    \node at (1.5,3.8) {$ab$};
+    \node at (3.8,3.8) {$b^2$};
+    \draw[|-|] (0,-0.3) -- node[below] {$a$} (3,-0.3);
+    \draw[|-|] (3,-0.3) -- node[below] {$b$} (4.6,-0.3);
+    \draw[|-|] (-0.3,0) -- node[left] {$a$} (-0.3,3);
+    \draw[|-|] (-0.3,3) -- node[left] {$b$} (-0.3,4.6);
+  \end{tikzpicture}
+\end{center}
+
+\begin{exemplo}[Expandindo]
+  Desenvolva: (a) $(2x + 3)^2$; \ (b) $(x^2 - 5)(x^2 + 5)$; \ (c) $(x - 1)^3$.
+  \begin{resolucao}
+    (a) $(2x)^2 + 2 \cdot 2x \cdot 3 + 3^2 = 4x^2 + 12x + 9$.
+
+    (b) Produto da soma pela diferença: $(x^2)^2 - 5^2 = x^4 - 25$.
+
+    (c) $x^3 - 3x^2 \cdot 1 + 3x \cdot 1^2 - 1^3 = x^3 - 3x^2 + 3x - 1$.
+  \end{resolucao}
+\end{exemplo}
+
+\begin{dica}[Conta de cabeça]
+  Produtos notáveis ajudam até em contas com números:
+  $51^2 = (50 + 1)^2 = 2500 + 100 + 1 = 2601$ \ e \
+  $98 \cdot 102 = (100 - 2)(100 + 2) = 10\,000 - 4 = 9996$.
+\end{dica}
+
+\section{Fatoração}
+
+\textbf{Fatorar} é escrever uma expressão como \emph{produto}. É o caminho inverso do
+desenvolvimento, e é o que permite simplificar frações e resolver equações.
+
+\begin{definicao}[Casos clássicos de fatoração]
+  \begin{itemize}
+    \item \textbf{Fator comum:} $ax + ay = a(x + y)$.
+    \item \textbf{Agrupamento:} $ax + ay + bx + by = a(x + y) + b(x + y) = (a + b)(x + y)$.
+    \item \textbf{Diferença de quadrados:} $a^2 - b^2 = (a + b)(a - b)$.
+    \item \textbf{Trinômio quadrado perfeito:} $a^2 \pm 2ab + b^2 = (a \pm b)^2$.
+    \item \textbf{Soma e diferença de cubos:}
+          $a^3 + b^3 = (a + b)(a^2 - ab + b^2)$ \ e \
+          $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$.
+  \end{itemize}
+\end{definicao}
+
+\begin{exemplo}[Fatorando passo a passo]
+  Fatore: (a) $6x^3 - 15x^2$; \ (b) $x^3 + 2x^2 - 9x - 18$; \ (c) $9x^2 - 12x + 4$;
+  \ (d) $x^3 - 8$.
+  \begin{resolucao}
+    (a) O fator comum é $3x^2$: \ $6x^3 - 15x^2 = 3x^2(2x - 5)$.
+
+    (b) Agrupando de dois em dois:
+    $x^2(x + 2) - 9(x + 2) = (x + 2)(x^2 - 9) = (x + 2)(x + 3)(x - 3)$.
+
+    (c) $9x^2 = (3x)^2$, $4 = 2^2$ e $12x = 2 \cdot 3x \cdot 2$: é um trinômio quadrado
+    perfeito, logo $9x^2 - 12x + 4 = (3x - 2)^2$.
+
+    (d) Diferença de cubos com $a = x$ e $b = 2$: \ $x^3 - 8 = (x - 2)(x^2 + 2x + 4)$.
+  \end{resolucao}
+\end{exemplo}
+
+\begin{nota}[Fatore até o fim]
+  Uma fatoração só está completa quando nenhum fator pode mais ser fatorado.
+  No item (b) acima, parar em $(x + 2)(x^2 - 9)$ deixaria uma diferença de quadrados
+  ``escondida''. Sempre olhe de novo para cada fator.
+\end{nota}
+
+\subsection{Trinômios do 2º grau}
+
+Um trinômio $ax^2 + bx + c$ com raízes reais $x_1$ e $x_2$ fatora como
+\[
+  ax^2 + bx + c = a(x - x_1)(x - x_2).
+\]
+Quando $a = 1$, basta procurar dois números com \textbf{soma} $-b$ e \textbf{produto} $c$:
+\[
+  x^2 - 5x + 6 = (x - 2)(x - 3), \qquad \text{pois } 2 + 3 = 5 \text{ e } 2 \cdot 3 = 6.
+\]
+O caso geral, com a fórmula de Bhaskara, será revisto no próximo capítulo.
+
+\section{Frações algébricas}
+
+Uma \textbf{fração algébrica} é um quociente de expressões com variáveis, como
+$\dfrac{x^2 - 4}{x^2 + 2x}$. Valem as mesmas regras das frações numéricas, com um cuidado
+extra: \textbf{o denominador nunca pode ser zero}.
+
+\begin{definicao}[Condição de existência]
+  A fração $\dfrac{P(x)}{Q(x)}$ só está definida para os valores de $x$ com $Q(x) \neq 0$.
+  Ao simplificar, essas restrições continuam valendo, mesmo que o fator ``suma''.
+\end{definicao}
+
+\begin{exemplo}[Simplificando]
+  Simplifique $\dfrac{x^2 - 4}{x^2 + 2x}$.
+  \begin{resolucao}
+    Fatorando numerador e denominador:
+    \[
+      \frac{x^2 - 4}{x^2 + 2x} = \frac{(x + 2)(x - 2)}{x(x + 2)} = \frac{x - 2}{x},
+      \qquad x \neq 0 \text{ e } x \neq -2.
+    \]
+    Só se cancelam \textbf{fatores} (coisas multiplicando), nunca parcelas.
+  \end{resolucao}
+\end{exemplo}
+
+\begin{atencao}[Cancelar só o que multiplica]
+  Em $\dfrac{x + 3}{x}$ não há nada a cancelar: o $x$ do numerador é uma \emph{parcela}.
+  Escrever $\dfrac{x+3}{x} = 3$ é um dos erros mais comuns de toda a matemática básica.
+  O correto é $\dfrac{x + 3}{x} = 1 + \dfrac{3}{x}$.
+\end{atencao}
+
+Para somar ou subtrair, reduzimos ao \textbf{mínimo denominador comum}, exatamente como
+com números: fatoramos os denominadores e tomamos cada fator com o maior expoente.
+
+\begin{exemplo}[Somando frações algébricas]
+  Calcule $\dfrac{2}{x - 1} - \dfrac{4}{x^2 - 1}$.
+  \begin{resolucao}
+    Como $x^2 - 1 = (x - 1)(x + 1)$, o mínimo denominador comum é $(x - 1)(x + 1)$:
+    \[
+      \frac{2(x + 1)}{(x - 1)(x + 1)} - \frac{4}{(x - 1)(x + 1)}
+      = \frac{2x + 2 - 4}{(x - 1)(x + 1)}
+      = \frac{2(x - 1)}{(x - 1)(x + 1)}
+      = \frac{2}{x + 1},
+    \]
+    válido para $x \neq \pm 1$.
+  \end{resolucao}
+\end{exemplo}
+
+\section{Completando quadrados}
+
+A ideia é reescrever $x^2 + bx$ como um quadrado perfeito ``menos uma correção''.
+Como $(x + \tfrac{b}{2})^2 = x^2 + bx + \tfrac{b^2}{4}$, temos
+\[
+  x^2 + bx = \left(x + \frac{b}{2}\right)^2 - \frac{b^2}{4}.
+\]
+
+\begin{exemplo}[Forma canônica]
+  Escreva $x^2 - 6x + 11$ na forma $(x - m)^2 + k$ e conclua qual é o menor valor da expressão.
+  \begin{resolucao}
+    Metade de $-6$ é $-3$, e $(-3)^2 = 9$:
+    \[
+      x^2 - 6x + 11 = (x^2 - 6x + 9) - 9 + 11 = (x - 3)^2 + 2.
+    \]
+    Como $(x - 3)^2 \geq 0$, a expressão vale no mínimo $2$, o que acontece em $x = 3$.
+  \end{resolucao}
+\end{exemplo}
+
+\begin{exemplo}[Com coeficiente na frente]
+  Complete o quadrado em $2x^2 + 8x - 1$.
+  \begin{resolucao}
+    Primeiro colocamos o $2$ em evidência nos termos com $x$:
+    \[
+      2x^2 + 8x - 1 = 2(x^2 + 4x) - 1 = 2\big[(x + 2)^2 - 4\big] - 1 = 2(x + 2)^2 - 9.
+    \]
+  \end{resolucao}
+\end{exemplo}
+
+\begin{curiosidade}[De onde vem Bhaskara?]
+  Completar o quadrado em $ax^2 + bx + c = 0$ leva diretamente a
+  $\left(x + \frac{b}{2a}\right)^2 = \frac{b^2 - 4ac}{4a^2}$, e daí à fórmula
+  $x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$. Ou seja, a fórmula que todos decoram é apenas
+  um quadrado completado de uma vez por todas. A técnica aparece já na obra do matemático
+  persa al-Khwarizmi, no século IX, cujo nome deu origem à palavra \emph{algoritmo}.
+\end{curiosidade}
+
+\begin{erroscomuns}
+  \erro{$(a + b)^2 = a^2 + b^2$}{$(a + b)^2 = a^2 + 2ab + b^2$}
+  \erro{$(a - b)^2 = a^2 - b^2$}{$(a - b)^2 = a^2 - 2ab + b^2$}
+  \erro{$\dfrac{x + 3}{x} = 3$}{$\dfrac{x + 3}{x} = 1 + \dfrac{3}{x}$: só se cancelam fatores}
+  \erro{$\dfrac{a}{b + c} = \dfrac{a}{b} + \dfrac{a}{c}$}{$\dfrac{b + c}{a} = \dfrac{b}{a} + \dfrac{c}{a}$ vale; o contrário, não}
+  \erro{$a^2 + b^2 = (a + b)(a - b)$}{$a^2 - b^2 = (a + b)(a - b)$; $a^2 + b^2$ não fatora em $\mathbb{R}$}
+  \erro{$\dfrac{x^2 - 9}{x - 3} = x + 3$ para todo $x$}{vale apenas para $x \neq 3$}
+  \erro{$-(x - 2) = -x - 2$}{$-(x - 2) = -x + 2$}
+\end{erroscomuns}
+
+\begin{resumo}
+  \begin{itemize}
+    \item $(a \pm b)^2 = a^2 \pm 2ab + b^2$ \ e \ $(a + b)(a - b) = a^2 - b^2$.
+    \item Fatorar é escrever como produto: fator comum, agrupamento, diferença de quadrados,
+          trinômio quadrado perfeito e cubos.
+    \item $ax^2 + bx + c = a(x - x_1)(x - x_2)$, sendo $x_1$ e $x_2$ as raízes.
+    \item Em frações algébricas, só se cancelam fatores, e as restrições do denominador permanecem.
+    \item Completar quadrado: $x^2 + bx = \left(x + \frac{b}{2}\right)^2 - \frac{b^2}{4}$.
+  \end{itemize}
+\end{resumo}
+
+\section{Exercícios}
+
+% q6502
+\begin{exercicio}[Enem 2021]
+  Aplicativos que gerenciam serviços de hospedagem têm ganhado espaço no Brasil e no mundo
+  por oferecer opções diferenciadas em termos de localização e valores de hospedagem. Em um
+  desses aplicativos, o preço $P$ a ser pago pela hospedagem é calculado considerando um
+  preço por diária $d$, acrescido de uma taxa fixa de limpeza $L$ e de uma taxa de serviço.
+  Essa taxa de serviço é um valor percentual $s$ calculado sobre o valor pago pelo total
+  das diárias.
+
+  Nessa situação, o preço a ser pago ao aplicativo para uma hospedagem de $n$ diárias pode
+  ser obtido pela expressão
+  \begin{alternativas}
+    \item $P = d \cdot n + L + d \cdot n \cdot s$
+    \item $P = d \cdot n + L + d \cdot s$
+    \item $P = d + L + s$
+    \item $P = d \cdot n \cdot s + L$
+    \item $P = d \cdot n + L + s$
+  \end{alternativas}
+\tcblower
+  (A) O total das diárias é $dn$; a taxa de serviço é $s$ desse total, isto é, $dns$;
+  somando a limpeza, $P = dn + L + dns$.
+\end{exercicio}
+
+% q6072
+\begin{exercicio}[Enem 2012]
+  Um forro retangular de tecido traz em sua etiqueta a informação de que encolherá após a
+  primeira lavagem mantendo, entretanto, seu formato. A figura a seguir mostra as medidas
+  originais do forro e o tamanho do encolhimento ($x$) no comprimento e ($y$) na largura.
+  A expressão algébrica que representa a área do forro após ser lavado é $(5 - x)(3 - y)$.
+  \begin{center}
+    \begin{tikzpicture}[font=\sffamily\small,scale=0.75]
+      \draw[line width=1pt] (0,0) rectangle (5,3);
+      \draw[thin] (4,0) -- (4,3) (0,1) -- (5,1);
+      \draw[|-|] (0,-0.35) -- node[fill=white,inner sep=1pt] {5} (5,-0.35);
+      \draw[|-|] (4,-0.9) -- node[below] {$x$} (5,-0.9);
+      \draw[|-|] (5.35,0) -- node[fill=white,inner sep=1pt] {3} (5.35,3);
+      \draw[|-|] (5.9,0) -- node[right] {$y$} (5.9,1);
+    \end{tikzpicture}
+  \end{center}
+  Nestas condições, a área perdida do forro, após a primeira lavagem, será expressa por
+  \begin{alternativas*}
+    \item $2xy$ \item $15 - 3x$ \item $15 - 5y$ \item $-5y - 3x$ \item $5y + 3x - xy$
+  \end{alternativas*}
+\tcblower
+  (E) Área perdida $= 15 - (5 - x)(3 - y) = 15 - (15 - 5y - 3x + xy) = 5y + 3x - xy$.
+\end{exercicio}
+
+% q6210
+\begin{exercicio}[Enem 2015]
+  A expressão ``Fórmula de Young'' é utilizada para calcular a dose infantil de um
+  medicamento, dada a dose do adulto:
+  \[
+    \textit{dose de criança} = \left( \frac{\textit{idade da criança (em anos)}}{\textit{idade da criança (em anos)} + 12} \right) \cdot \textit{dose do adulto}
+  \]
+  Uma enfermeira deve administrar um medicamento X a uma criança inconsciente, cuja dosagem
+  de adulto é de 60 mg. A enfermeira não consegue descobrir onde está registrada a idade da
+  criança no prontuário, mas identifica que, algumas horas antes, foi administrada a ela uma
+  dose de 14 mg de um medicamento Y, cuja dosagem de adulto é 42 mg. Sabe-se que a dose da
+  medicação Y administrada à criança estava correta.
+
+  Então, a enfermeira deverá ministrar uma dosagem do medicamento X, em miligramas, igual a
+  \begin{alternativas*}
+    \item 15. \item 20. \item 30. \item 36. \item 40.
+  \end{alternativas*}
+\tcblower
+  (B) Não é preciso achar a idade: a fração $\frac{a}{a+12}$ é a mesma para os dois remédios
+  e vale $\frac{14}{42} = \frac13$. Logo a dose de X é $\frac13 \cdot 60 = 20$\,mg.
+\end{exercicio}
+
+% q1623
+\begin{exercicio}[Noções da Matemática]
+  Resolva as equações:
+  \begin{itens}(2)
+    \task $x(x + 1) = 0$
+    \task $2(-2x + 3)(4 - x)(x + 9) = 0$
+    \task $\dfrac{7x - 4}{4x - 20} = 0$
+    \task $\dfrac{4x + 12}{x^2 - 9} = 0$
+    \task $x^3 - 16x = 0$
+    \task $4x^3 + 5x^2 - 4x - 5 = 0$
+  \end{itens}
+\tcblower
+  a) $\{0;\,-1\}$ \quad b) $\{-9;\,4;\,\tfrac32\}$ \quad c) $\{\tfrac47\}$ \quad
+  d) $\varnothing$ ($x = -3$ anula o denominador) \quad e) $\{0;\,4;\,-4\}$ \quad
+  f) $\{-\tfrac54;\,1;\,-1\}$ (agrupe: $(4x + 5)(x^2 - 1)$)
+\end{exercicio}
+
+% q2375
+\begin{exercicio}[Noções da Matemática]
+  Fatore a expressão $x^8 - 17x^4 + 16$.
+\tcblower
+  Com $y = x^4$: $y^2 - 17y + 16 = (y - 1)(y - 16)$. Então
+  $(x^4 - 1)(x^4 - 16) = (x + 1)(x - 1)(x^2 + 1)(x + 2)(x - 2)(x^2 + 4)$.
+\end{exercicio}
+
+% q1175
+\begin{exercicio}[Noções da Matemática]
+  Se $x \neq 0$ e $x + x^{-1} = m$, calcule $x^2 + x^{-2}$ em função de $m$.
+\tcblower
+  $m^2 = \left(x + \frac1x\right)^2 = x^2 + 2 + \frac{1}{x^2}$, logo $x^2 + x^{-2} = m^2 - 2$.
+\end{exercicio}
+
+% q6679
+\begin{exercicio}[Enem PPL 2018]
+  Em certa página de um livro foi anotada uma senha. Para se descobrir qual é a página,
+  dispõe-se da informação de que a soma dos quadrados dos três números correspondentes à
+  página da senha, à página anterior e à página posterior é igual a um certo número $k$ que
+  será informado posteriormente.
+
+  Denotando por $n$ o número da página da senha, qual é a expressão que relaciona $n$ e $k$?
+  \begin{alternativas*}
+    \item $3n^2 - 4n = k - 2$ \item $3n^2 + 4n = k - 2$ \item $3n^2 = k + 2$
+    \item $3n^2 = k - 2$ \item $3n^2 = k$
+  \end{alternativas*}
+\tcblower
+  (D) $(n - 1)^2 + n^2 + (n + 1)^2 = 3n^2 + 2 = k$, isto é, $3n^2 = k - 2$.
+\end{exercicio}
+
+% q6238
+\begin{exercicio}[Enem 2016]
+  Para a construção de isolamento acústico numa parede cuja área mede 9 m$^2$, sabe-se que,
+  se a fonte sonora estiver a 3 m do plano da parede, o custo é de R\$ 500,00. Nesse tipo de
+  isolamento, a espessura do material que reveste a parede é inversamente proporcional ao
+  quadrado da distância até a fonte sonora, e o custo é diretamente proporcional ao volume
+  do material do revestimento.
+
+  Uma expressão que fornece o custo para revestir uma parede de área $A$ (em metro
+  quadrado), situada a $D$ metros da fonte sonora, é
+  \begin{alternativas*}
+    \item $\dfrac{500 \cdot 81}{A \cdot D^2}$ \item $\dfrac{500 \cdot A}{D^2}$
+    \item $\dfrac{500 \cdot D^2}{A}$ \item $\dfrac{500 \cdot A \cdot D^2}{81}$
+    \item $\dfrac{500 \cdot 3 \cdot D^2}{A}$
+  \end{alternativas*}
+\tcblower
+  (B) Espessura $= \frac{k}{D^2}$, volume $= \frac{kA}{D^2}$, custo $C = \frac{cA}{D^2}$.
+  Com $A = 9$, $D = 3$ e $C = 500$: $500 = \frac{9c}{9}$, logo $c = 500$ e $C = \frac{500A}{D^2}$.
+\end{exercicio}
+
+% q1574
+\begin{exercicio}[Noções da Matemática]
+  Sejam as funções $f$ e $g$ definidas respectivamente por:
+  \[
+    g(x) = x - 3 \qquad
+    f(x) = \begin{cases} \dfrac{x^2 - 9}{x + 3}, & \text{se } x \neq -3 \\[2mm] m, & \text{se } x = -3 \end{cases}
+  \]
+  Determine $m$ para que $f(x) = g(x)$ para todo $x$.
+\tcblower
+  Para $x \neq -3$, $\frac{x^2 - 9}{x + 3} = \frac{(x+3)(x-3)}{x+3} = x - 3 = g(x)$.
+  Falta $f(-3) = g(-3) = -6$, logo $m = -6$.
+\end{exercicio}
+
+% q2286
+\begin{exercicio}[A Matemática do Ensino Médio -- SBM]
+  Escreva cada uma das funções quadráticas abaixo na forma $f(x) = a(x - m)^2 + k$.
+  A seguir, calcule suas raízes (se existirem), o eixo de simetria de seu gráfico e seu
+  valor mínimo ou máximo.
+  \begin{itens}(2)
+    \task $f(x) = x^2 - 8x + 23$
+    \task $f(x) = 8x - 2x^2$
+  \end{itens}
+\tcblower
+  a) $(x - 4)^2 + 7$: sem raízes reais, eixo $x = 4$, mínimo $7$. \quad
+  b) $-2(x - 2)^2 + 8$: raízes $0$ e $4$, eixo $x = 2$, máximo $8$.
+\end{exercicio}
+
+% q1180
+\begin{exercicio}[Noções da Matemática]
+  Considere o produto
+  $P = \left[x^{(2^m)} + y^{(2^m)}\right] \cdot \left[x^{(2^m)} - y^{(2^m)}\right]$, $m \in \mathbb{N}^*$.
+  \begin{itens}(1)
+    \task Verifique que $P = x^{(2^{m+1})} - y^{(2^{m+1})}$.
+    \task Suponha $x = 10^4$, $y = 10^2$ e $m = 2$; determine com quantos zeros ``termina'' o número $P$.
+  \end{itens}
+\tcblower
+  a) É o produto da soma pela diferença: $\big(x^{2^m}\big)^2 - \big(y^{2^m}\big)^2$ e
+  $\big(x^{2^m}\big)^2 = x^{2 \cdot 2^m} = x^{2^{m+1}}$. \quad
+  b) $P = 10^{32} - 10^{16} = 10^{16}(10^{16} - 1)$: termina com 16 zeros.
+\end{exercicio}
+
+% q1353
+\begin{exercicio}[A Matemática do Ensino Médio -- SBM]
+  Sejam $a = 111\ldots1$ ($n$ dígitos iguais a 1) e $b = 100\ldots05$ ($n - 1$ dígitos
+  iguais a 0). Prove que $ab + 1$ é um quadrado perfeito e determine sua raiz quadrada.
+
+  \emph{Sugestão:} escreva $a = \dfrac{10^n - 1}{9}$ e $b = 10^n + 5$.
+  \linhas{4}
+\tcblower
+  $ab + 1 = \frac{(10^n - 1)(10^n + 5)}{9} + 1 = \frac{10^{2n} + 4 \cdot 10^n + 4}{9}
+  = \left(\frac{10^n + 2}{3}\right)^2$. A raiz é $\frac{10^n + 2}{3} = 33\ldots34$ ($n$ dígitos).
+\end{exercicio}
