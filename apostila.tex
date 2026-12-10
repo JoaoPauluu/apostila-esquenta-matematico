@@ -1,20 +1,21 @@
 % =====================================================================
-%  Apostila — Esquenta Matemático
-%  Compile:  latexmk -pdf apostila.tex
-%  Versão com soluções: troque a linha abaixo por
-%     \documentclass[gabarito]{esquenta}
+%  Apostila — Esquenta Matemático (Pet-AME / UNESPAR)
+%  Compile:  make   (o PDF final vai para pdf/apostila.pdf)
+%  Planejamento de conteúdo: PLANEJAMENTO.md
+%  Cores: estilo/tema.tex
+%  Versão sem respostas: \documentclass[semgabarito]{esquenta}
 % =====================================================================
 \documentclass{esquenta}
 
 % ---------------- Dados da apostila ----------------------------------
 \title{Esquenta\\Matemático}
-\subtitulo{Revisão dos fundamentos para começar o semestre com o pé direito}
-\author{Nome do Professor}
-\curso{Minicurso de Matemática}
-\instituicao{Instituição / Departamento}
+\subtitulo{Uma revisão dos fundamentos para chegar preparado ao Cálculo}
+\author{Pet-AME}
+\curso{Minicurso Esquenta Matemático}
+\instituicao{UNESPAR}
 \edicao{1ª edição}
-\date{Dezembro de 2026}
-\contato{\faEnvelope\ contato@exemplo.com \qquad \faGlobe\ www.exemplo.com}
+\date{2026}
+\contato{\faEnvelope\ contato@exemplo.com}
 
 \begin{document}
 
@@ -22,20 +23,26 @@
 
 \frontmatter
 \secaoextra{Apresentação}
-Seja bem-vindo(a) ao \textbf{Esquenta Matemático}! Esta apostila reúne os conteúdos
-que serão trabalhados ao longo do minicurso. Cada capítulo traz definições, exemplos
-resolvidos e exercícios para você praticar.
+Seja bem-vindo(a) ao \textbf{Esquenta Matemático}! Esta apostila foi pensada para quem
+vai cursar Cálculo~I no primeiro semestre. Ela retoma as ideias do ensino fundamental e
+médio que o Cálculo usa de fato, mostrando também onde elas aparecem fora da sala de aula.
+
+O caminho é sempre o mesmo: começamos manipulando expressões, passamos a entender funções
+e terminamos pensando como no Cálculo. Cada capítulo traz uma motivação, a teoria em
+caixas, exemplos resolvidos, os erros mais comuns e exercícios em ordem crescente de
+dificuldade. As respostas estão no \hyperref[gabarito]{Gabarito}, no fim da apostila.
 
 \begin{nota}[Como usar esta apostila]
-  Leia a teoria, acompanhe os exemplos e tente resolver os exercícios
-  \emph{antes} de olhar as soluções. Errar faz parte do processo!
+  Leia a teoria, acompanhe os exemplos e tente resolver os exercícios \emph{antes} de
+  olhar as respostas. Errar faz parte do processo!
 \end{nota}
 
 \tableofcontents
 
 \mainmatter
-\input{capitulos/01-potencias}
-\input{capitulos/02-funcoes}
+
+\backmatter
+\gabarito
 
 \contracapa
 \end{document}

@@ -1,5 +1,8 @@
+# Arquivos gerados na compilação
 build/
-*.pdf
+pdf/
+
+# Restos de compilação fora de build/
 *.aux
 *.log
 *.out

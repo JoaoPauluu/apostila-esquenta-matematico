@@ -4,12 +4,14 @@
 %%  Compilar com:  latexmk -pdf apostila.tex   (ou pdflatex 2x)
 %%
 %%  Opções da classe:
-%%    gabarito   -> mostra as soluções dos exercícios (ambiente `solucao`)
+%%    semgabarito -> \gabarito não imprime as respostas (versão sem respostas)
+%%  Cores: edite estilo/tema.tex para mudar a paleta (exemplos em estilo/temas/).
 %%
 %%  Ambientes disponíveis:
 %%    definicao, teorema, propriedade, proposicao, corolario, lema   [título opcional]
 %%    exemplo [título opcional] + resolucao
-%%    exercicio [título opcional] + solucao (só aparece com `gabarito`)
+%%    exercicio [fonte] ... \tcblower resposta   (respostas vão para \gabarito)
+%%    motivacao, nocalculo, erroscomuns (+ \erro{errado}{certo})
 %%    dica, atencao, curiosidade, nota        (caixas com ícone)
 %%    objetivos, resumo
 %%    alternativas / alternativas*            (múltipla escolha; * = em linha)
@@ -21,9 +23,9 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{esquenta}[2026/12/10 Template de apostila de matematica]
 
-\newif\ifgabarito
-\gabaritofalse
-\DeclareOption{gabarito}{\gabaritotrue}
+\newif\ifsemgabarito
+\semgabaritofalse
+\DeclareOption{semgabarito}{\semgabaritotrue}
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{book}}
 \ProcessOptions\relax
 \LoadClass[a4paper,11pt,oneside,openany]{book}
@@ -36,6 +38,7 @@
 \RequirePackage[brazil]{babel}
 \RequirePackage{amsmath,amssymb,mathtools}
 \RequirePackage{amsthm}
+\RequirePackage{needspace}
 \RequirePackage{newpxtext}            % texto: Palatino moderno
 \RequirePackage[varbb]{newpxmath}     % matemática combinando
 \RequirePackage[semibold]{sourcesanspro} % títulos: Source Sans Pro
@@ -48,14 +51,38 @@
 %%  Paleta de cores (troque aqui para mudar a identidade visual)
 %% ---------------------------------------------------------------------
 \RequirePackage[table]{xcolor}
-\definecolor{primaria}{HTML}{1F2A6B}   % azul-índigo
-\definecolor{secundaria}{HTML}{0FA3B1} % turquesa
-\definecolor{destaque}{HTML}{FF6B4A}   % coral
-\definecolor{ouro}{HTML}{F2A922}       % amarelo
-\definecolor{verde}{HTML}{2BB673}
-\definecolor{tinta}{HTML}{262A3B}      % cor do texto
-\definecolor{cinza}{HTML}{8A90A3}
-\definecolor{cinzaclaro}{HTML}{F2F4F8}
+% O arquivo estilo/tema.tex (opcional) pode redefinir qualquer
+% cor abaixo. Cores que ele não definir ficam com o valor padrão.
+% Outro arquivo de tema pode ser escolhido na compilação, ex.:
+%   make paleta-floresta   (usa estilo/temas/floresta.tex)
+\ifdefined\esqtema\InputIfFileExists{\esqtema.tex}{}{}\else\InputIfFileExists{tema.tex}{}{}\fi
+\newcommand{\esq@cor}[3]{\@ifundefinedcolor{#1}{\definecolor{#1}{#2}{#3}}{}}
+\newcommand{\esq@corlet}[2]{\@ifundefinedcolor{#1}{\colorlet{#1}{#2}}{}}
+% Paleta base
+\esq@cor{primaria}{HTML}{1F2A6B}   % azul-índigo
+\esq@cor{secundaria}{HTML}{0FA3B1} % turquesa
+\esq@cor{destaque}{HTML}{FF6B4A}   % coral
+\esq@cor{ouro}{HTML}{F2A922}       % amarelo
+\esq@cor{verde}{HTML}{2BB673}
+\esq@cor{tinta}{HTML}{262A3B}      % cor do texto
+\esq@cor{cinza}{HTML}{8A90A3}
+\esq@cor{cinzaclaro}{HTML}{F2F4F8}
+% Cores por elemento (derivadas da paleta base)
+\esq@corlet{corCapitulo}{secundaria}
+\esq@corlet{corRotulo}{destaque}        % "CAPÍTULO 1" acima do título
+\esq@corlet{corDefinicao}{primaria}
+\esq@corlet{corTeorema}{secundaria!85!black}
+\esq@corlet{corExemplo}{destaque}
+\esq@corlet{corExercicio}{destaque}
+\esq@corlet{corDica}{ouro}
+\esq@corlet{corAtencao}{destaque}
+\esq@corlet{corErro}{destaque}
+\esq@corlet{corCuriosidade}{secundaria}
+\esq@corlet{corNota}{primaria}
+\esq@corlet{corMotivacao}{verde}
+\esq@corlet{corCalculo}{primaria}
+\esq@corlet{corResumo}{secundaria}
+\esq@corlet{corCerto}{verde!80!black}
 
 %% ---------------------------------------------------------------------
 %%  Layout da página
@@ -63,6 +90,7 @@
 \RequirePackage[a4paper,top=2.6cm,bottom=2.6cm,left=2.4cm,right=2.4cm,
   headheight=16pt,headsep=22pt,footskip=36pt]{geometry}
 \RequirePackage{graphicx}
+\graphicspath{{figuras/}}  % imagens das questões e figuras ficam em figuras/
 \RequirePackage{booktabs,array,tabularx}
 \RequirePackage{multicol}
 \RequirePackage{calc}
@@ -155,7 +183,7 @@
       (titulo) at ($(current page.west)+(2.1,2.9)$) {\@title};
     % subtítulo
     \node[anchor=north west,text=white,text width=14cm,align=left,opacity=0.85,
-          font=\sffamily\Large] (sub) at ($(titulo.south west)+(0.05,-0.25)$) {\@subtitulo};
+          font=\sffamily\Large] (sub) at ($(titulo.south west)+(0.05,-0.25)$) {\begin{hyphenrules}{nohyphenation}\@subtitulo\end{hyphenrules}};
     \draw[ouro,line width=3pt] ($(sub.south west)+(0.15,-0.4)$) -- ++(2.4,0);
 
     % rodapé da capa
@@ -208,10 +236,10 @@
 \titleformat{\chapter}[block]{\esq@faixa}{}{0pt}{%
   \setlength{\esq@largtitulo}{\linewidth-3.2cm}%
   \begin{tikzpicture}
-    \node[anchor=north west,fill=secundaria,rounded corners=10pt,
+    \node[anchor=north west,fill=corCapitulo,rounded corners=10pt,
           minimum width=2.4cm,minimum height=2.4cm,text=white,
           font=\sffamily\bfseries\fontsize{54}{54}\selectfont] (n) at (0,0) {\thechapter};
-    \node[anchor=north west,text=destaque,font=\sffamily\bfseries\small]
+    \node[anchor=north west,text=corRotulo,font=\sffamily\bfseries\small]
       (l) at ($(n.north east)+(0.55,-0.05)$) {\MakeUppercase{\chaptername}\ \thechapter};
     \node[anchor=north west,text width=\esq@largtitulo,align=left,inner xsep=0pt,
           text=primaria,font=\sffamily\bfseries\fontsize{28}{32}\selectfont]
@@ -245,6 +273,7 @@
 
 % Capítulo sem número que entra no sumário e no cabeçalho
 \newcommand{\secaoextra}[1]{%
+  \cleardoublepage\phantomsection
   \chapter*{#1}\addcontentsline{toc}{chapter}{#1}\markboth{#1}{}}
 
 %% ---------------------------------------------------------------------
@@ -305,7 +334,7 @@
 \NewTasksEnvironment[label=\textcolor{secundaria!80!black}{\sffamily\bfseries\alph*)},
   label-width=1.3em,label-offset=0.4em,before-skip=2pt,after-skip=2pt]{itens}[\task](2)
 \newlist{alternativas*}{enumerate*}{1}
-\setlist[alternativas*]{label=\textcolor{primaria}{\sffamily\bfseries(\Alph*)},itemjoin={\hspace{1.6em}}}
+\setlist[alternativas*]{label=\textcolor{primaria}{\sffamily\bfseries(\Alph*)},itemjoin={\hspace{1.6em}},before={\endgraf\noindent}}
 
 %% ---------------------------------------------------------------------
 %%  Caixas (tcolorbox)
@@ -335,22 +364,22 @@
 
 % --- Definições, teoremas & cia (contador comum, por capítulo) --------
 \NewTColorBox[auto counter,number within=chapter]{definicao}{ o }{%
-  esq/etiqueta=primaria,
+  esq/etiqueta=corDefinicao,
   title={Definição~\thetcbcounter\IfValueT{#1}{\ \textbullet\ #1}}}
 \NewTColorBox[use counter from=definicao]{teorema}{ o }{%
-  esq/etiqueta=secundaria!85!black,
+  esq/etiqueta=corTeorema,
   title={Teorema~\thetcbcounter\IfValueT{#1}{\ \textbullet\ #1}}}
 \NewTColorBox[use counter from=definicao]{proposicao}{ o }{%
-  esq/etiqueta=secundaria!85!black,
+  esq/etiqueta=corTeorema,
   title={Proposição~\thetcbcounter\IfValueT{#1}{\ \textbullet\ #1}}}
 \NewTColorBox[use counter from=definicao]{propriedade}{ o }{%
-  esq/etiqueta=secundaria!85!black,
+  esq/etiqueta=corTeorema,
   title={Propriedade~\thetcbcounter\IfValueT{#1}{\ \textbullet\ #1}}}
 \NewTColorBox[use counter from=definicao]{lema}{ o }{%
-  esq/etiqueta=secundaria!85!black,
+  esq/etiqueta=corTeorema,
   title={Lema~\thetcbcounter\IfValueT{#1}{\ \textbullet\ #1}}}
 \NewTColorBox[use counter from=definicao]{corolario}{ o }{%
-  esq/etiqueta=secundaria!85!black,
+  esq/etiqueta=corTeorema,
   title={Corolário~\thetcbcounter\IfValueT{#1}{\ \textbullet\ #1}}}
 
 % --- Demonstração ------------------------------------------------------
@@ -363,32 +392,46 @@
 \NewTColorBox[auto counter,number within=chapter]{exemplo}{ o }{%
   blanker,breakable,before skip=14pt,after skip=14pt,
   left=14pt,top=2pt,bottom=2pt,
-  borderline west={3pt}{0pt}{destaque},
-  title={\textcolor{destaque}{\faPlay}\ \ Exemplo~\thetcbcounter%
+  borderline west={3pt}{0pt}{corExemplo},
+  title={\textcolor{corExemplo}{\faPlay}\ \ Exemplo~\thetcbcounter%
     \IfValueT{#1}{\ \textcolor{cinza}{\mdseries\textbullet\ #1}}},
-  detach title,coltitle=destaque,
-  before upper={{\sffamily\bfseries\color{destaque}\tcbtitle}\par\smallskip}}
+  detach title,coltitle=corExemplo,
+  before upper={{\sffamily\bfseries\color{corExemplo}\tcbtitle}\par\smallskip}}
 \NewDocumentEnvironment{resolucao}{}
-  {\par\smallskip{\sffamily\bfseries\color{destaque!85!black}Resolução.}\ }
-  {\hfill\textcolor{destaque}{\small$\blacktriangleleft$}\par}
+  {\par\smallskip{\sffamily\bfseries\color{corExemplo!85!black}Resolução.}\ }
+  {\hfill\textcolor{corExemplo}{\small$\blacktriangleleft$}\par}
 
-% --- Exercício + solução ----------------------------------------------
+% --- Exercício + gabarito ---------------------------------------------
+%  \begin{exercicio}[Enem 2023]
+%    enunciado ...
+%  \tcblower
+%    resposta (vai para o Gabarito no fim da apostila)
+%  \end{exercicio}
 \NewTColorBox[auto counter,number within=chapter]{exercicio}{ o }{%
   esq/comum,colback=cinzaclaro,colframe=cinzaclaro,boxrule=0pt,arc=6pt,top=16pt,
   attach boxed title to top left={xshift=12pt,yshift*=-\tcboxedtitleheight/2},
-  boxed title style={colback=destaque,colframe=destaque,boxrule=0pt,arc=8pt,
+  boxed title style={colback=corExercicio,colframe=corExercicio,boxrule=0pt,arc=8pt,
     left=8pt,right=8pt,top=2pt,bottom=2pt},
   coltitle=white,
-  title={\faPen\ \ Exercício~\thetcbcounter\IfValueT{#1}{\ \textbullet\ #1}}}
-\ifgabarito
-  \NewTColorBox{solucao}{}{%
-    enhanced,breakable,colback=white,colframe=verde,boxrule=0.6pt,arc=4pt,
-    borderline west={3pt}{0pt}{verde},before skip=8pt,after skip=4pt,
-    left=10pt,top=4pt,bottom=4pt,
-    before upper={{\sffamily\bfseries\color{verde!80!black}\faCheckCircle\ Solução.}\ }}
-\else
-  \NewDocumentEnvironment{solucao}{+b}{}{}
-\fi
+  title={\faPen\ \ Exercício~\thetcbcounter},
+  before upper={\IfValueT{#1}{{\sffamily\bfseries\color{corExercicio!85!black}(#1)}\ }},
+  lowerbox=ignored,
+  savelowerto=\jobname-resp-\thetcbcounter.tex,
+  record={\string\esqresposta{\thetcbcounter}{\jobname-resp-\thetcbcounter.tex}}}
+
+% Gabarito: \gabarito no fim do documento lista as respostas de todos os exercícios
+\newcommand{\esqresposta}[2]{%
+  \par\noindent{\sffamily\bfseries\color{corExercicio}#1.}\enspace
+  \InputIfFileExists{#2}{}{\textcolor{cinza}{---}}\par\smallskip}
+\AtBeginDocument{\tcbstartrecording}
+\newcommand{\gabarito}{%
+  \tcbstoprecording
+  \ifsemgabarito\else
+    \secaoextra{Gabarito}\label{gabarito}
+    \begin{multicols}{2}\raggedcolumns\raggedright\small
+      \tcbinputrecords
+    \end{multicols}
+  \fi}
 
 % Linhas para o aluno responder
 \newcommand{\linhas}[1]{%
@@ -399,13 +442,24 @@
 % --- Caixas com ícone --------------------------------------------------
 \newcommand{\esq@rotulo}[2]{{\sffamily\bfseries\color{#1!75!black}#2}\par\smallskip}
 \NewTColorBox{dica}{ O{Dica} }{%
-  esq/icone={ouro}{\faLightbulb[regular]},before upper=\esq@rotulo{ouro}{#1}}
+  esq/icone={corDica}{\faLightbulb[regular]},before upper=\esq@rotulo{corDica}{#1}}
 \NewTColorBox{atencao}{ O{Atenção} }{%
-  esq/icone={destaque}{\faExclamationTriangle},before upper=\esq@rotulo{destaque}{#1}}
+  esq/icone={corAtencao}{\faExclamationTriangle},before upper=\esq@rotulo{corAtencao}{#1}}
 \NewTColorBox{curiosidade}{ O{Você sabia?} }{%
-  esq/icone={secundaria}{\faBrain},before upper=\esq@rotulo{secundaria}{#1}}
+  esq/icone={corCuriosidade}{\faBrain},before upper=\esq@rotulo{corCuriosidade}{#1}}
 \NewTColorBox{nota}{ O{Observação} }{%
-  esq/icone={primaria}{\faInfo},before upper=\esq@rotulo{primaria}{#1}}
+  esq/icone={corNota}{\faInfo},before upper=\esq@rotulo{corNota}{#1}}
+\NewTColorBox{motivacao}{ O{No dia a dia} }{%
+  esq/icone={corMotivacao}{\faGlobeAmericas},before upper=\esq@rotulo{corMotivacao}{#1}}
+\NewTColorBox{nocalculo}{ O{Onde isso aparece no Cálculo} }{%
+  esq/icone={corCalculo}{\faInfinity},before upper=\esq@rotulo{corCalculo}{#1}}
+% Erros comuns: \erro{o que NÃO vale}{o que vale}
+\NewTColorBox{erroscomuns}{ O{Erros comuns} }{%
+  esq/icone={corErro}{\faTimes},before upper=\esq@rotulo{corErro}{#1}}
+\newcommand{\erro}[2]{%
+  \par\noindent
+  \parbox[t]{0.47\linewidth}{\textcolor{corErro}{\faTimes}\enspace #1}\hfill
+  \parbox[t]{0.47\linewidth}{\textcolor{corCerto}{\faCheck}\enspace #2}\par\medskip}
 
 % --- Objetivos do capítulo --------------------------------------------
 \NewTColorBox{objetivos}{ O{Neste capítulo você vai} }{%
@@ -419,12 +473,29 @@
 
 % --- Resumo ------------------------------------------------------------
 \NewTColorBox{resumo}{ O{Resumo} }{%
-  esq/comum,colback=white,colframe=secundaria,boxrule=1pt,arc=6pt,top=16pt,
-  borderline={1pt}{2pt}{secundaria!40,dashed},
+  esq/comum,colback=white,colframe=corResumo,boxrule=1pt,arc=6pt,top=16pt,
+  borderline={1pt}{2pt}{corResumo!40,dashed},
   attach boxed title to top center={yshift*=-\tcboxedtitleheight/2},
-  boxed title style={colback=secundaria,colframe=secundaria,arc=8pt,boxrule=0pt,
+  boxed title style={colback=corResumo,colframe=corResumo,arc=8pt,boxrule=0pt,
     left=10pt,right=10pt,top=2pt,bottom=2pt},
   coltitle=white,title={\faBook\ \ #1}}
+
+% --- Intervalos na reta -----------------------------------------------
+%  \intervalo{tipo esq}{rótulo esq}{tipo dir}{rótulo dir}
+%  tipo: f = fechado (bolinha cheia), a = aberto (bolinha vazia), i = infinito
+\newcommand{\esq@ponto}[2]{%
+  \if f#1\fill[corDefinicao] (#2,0) circle (2.4pt);%
+  \else\filldraw[draw=corDefinicao,fill=white,line width=1pt] (#2,0) circle (2.4pt);\fi}
+\newcommand{\intervalo}[4]{%
+  \begin{tikzpicture}[baseline=-3pt]
+    \draw[cinza!70,-{Stealth[length=4pt]}] (0,0) -- (3.2,0);
+    \def\esq@xa{0.8}\def\esq@xb{2.4}%
+    \if i#1\def\esq@xa{0.05}\fi
+    \if i#3\def\esq@xb{3.05}\fi
+    \draw[corDefinicao,line width=2.2pt] (\esq@xa,0) -- (\esq@xb,0);
+    \if i#1\else\esq@ponto{#1}{\esq@xa}\node[below=3pt,font=\footnotesize] at (\esq@xa,0) {#2};\fi
+    \if i#3\else\esq@ponto{#3}{\esq@xb}\node[below=3pt,font=\footnotesize] at (\esq@xb,0) {#4};\fi
+  \end{tikzpicture}}
 
 % --- Fórmula em destaque ----------------------------------------------
 \newcommand{\formula}[1]{\[\tcbhighmath{#1}\]}
@@ -432,7 +503,9 @@
 %% ---------------------------------------------------------------------
 %%  Tabelas, legendas e links
 %% ---------------------------------------------------------------------
-\newcommand{\cabtab}{\rowcolor{primaria}\color{white}\sffamily\bfseries}
+% Cabeçalho de tabela:  \cabtab \cab{Coluna 1} & \cab{Coluna 2} \\
+\newcommand{\cabtab}{\rowcolor{primaria}}
+\newcommand{\cab}[1]{\textcolor{white}{\sffamily\bfseries #1}}
 \newcolumntype{C}{>{\centering\arraybackslash}X}
 \renewcommand{\arraystretch}{1.3}
 \RequirePackage[font={small,sf},labelfont={bf,color=primaria},labelsep=endash]{caption}
