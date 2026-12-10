@@ -39,6 +39,9 @@
 \RequirePackage{amsmath,amssymb,mathtools}
 \RequirePackage{amsthm}
 \RequirePackage{needspace}
+% Funções trigonométricas inversas (notação brasileira)
+\DeclareMathOperator{\arcsen}{arc\,sen}
+\DeclareMathOperator{\arctg}{arc\,tg}
 \RequirePackage{newpxtext}            % texto: Palatino moderno
 \RequirePackage[varbb]{newpxmath}     % matemática combinando
 \RequirePackage[semibold]{sourcesanspro} % títulos: Source Sans Pro

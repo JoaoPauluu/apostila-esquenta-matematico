@@ -1,0 +1,527 @@
+% =====================================================================
+%  Capítulo 6 — Trigonometria
+%  Exercícios: todos do banco de questões (ids anotados em comentário).
+% =====================================================================
+\chapter{Trigonometria}
+
+\begin{objetivos}
+  \begin{itemize}
+    \item medir ângulos em radianos e entender por que o Cálculo prefere essa unidade;
+    \item ler seno, cosseno e tangente no círculo trigonométrico;
+    \item usar as identidades fundamentais e as fórmulas de soma e arco duplo;
+    \item resolver equações trigonométricas simples;
+    \item interpretar amplitude, período e deslocamentos em $y = A + B\,\mathrm{sen}(kx + c)$;
+    \item reconhecer as funções inversas $\arcsen$, $\arccos$ e $\arctg$.
+  \end{itemize}
+\end{objetivos}
+
+\section{Fenômenos que se repetem}
+
+\begin{motivacao}
+  A altura de uma cadeira na roda-gigante, o nível da maré num porto, a pressão do sangue
+  a cada batimento, a tensão da tomada (60 ciclos por segundo) e a vibração de uma corda de
+  violão têm algo em comum: \textbf{se repetem}. Seno e cosseno são as funções-modelo de
+  tudo o que é periódico. E, no triângulo retângulo, elas permitem medir alturas que não
+  conseguimos alcançar com uma trena.
+\end{motivacao}
+
+\begin{nocalculo}
+  No Cálculo você vai provar que $\displaystyle\lim_{x \to 0} \frac{\mathrm{sen}\,x}{x} = 1$
+  e que a derivada de $\mathrm{sen}\,x$ é $\cos x$. As duas afirmações só valem com
+  $x$ em \textbf{radianos}. Além disso, identidades como $\mathrm{sen}^2 x = \frac{1 - \cos 2x}{2}$
+  são indispensáveis para calcular integrais.
+\end{nocalculo}
+
+\section{Radianos}
+
+\begin{definicao}[Radiano]
+  Um ângulo central mede \textbf{1 radiano} quando o arco que ele determina tem comprimento
+  igual ao raio. Em geral, um arco de comprimento $\ell$ numa circunferência de raio $r$ mede
+  \[
+    \theta = \frac{\ell}{r} \ \text{rad}.
+  \]
+  Como a volta completa tem comprimento $2\pi r$, temos $360^\circ = 2\pi$ rad, ou seja,
+  $180^\circ = \pi$ rad.
+\end{definicao}
+
+\begin{center}
+  \begin{tikzpicture}[font=\sffamily\small, scale=1.4]
+    \draw[cinza, thick] (0,0) circle (1);
+    \draw[thick, primaria] (0,0) -- (1,0);
+    \draw[thick, primaria] (0,0) -- ({cos(57.3)},{sin(57.3)});
+    \draw[very thick, corAtencao] (1,0) arc (0:57.3:1);
+    \draw[secundaria] (0.3,0) arc (0:57.3:0.3);
+    \node[secundaria] at (0.45,0.22) {$\theta$};
+    \node[below, primaria] at (0.5,0) {$r$};
+    \node[corAtencao, right] at (0.95,0.5) {$\ell = r$};
+  \end{tikzpicture}
+\end{center}
+
+\begin{dica}[Por que o Cálculo usa radianos?]
+  Em radianos, o ângulo é uma razão entre comprimentos (sem unidade), e para ângulos
+  pequenos $\mathrm{sen}\,x \approx x$. Em graus, apareceria um incômodo fator
+  $\frac{\pi}{180}$ em todas as derivadas.
+\end{dica}
+
+\section{O círculo trigonométrico}
+
+No círculo de raio 1 centrado na origem, o ponto associado ao arco $x$ (medido a partir de
+$(1,0)$, no sentido anti-horário) é
+\[
+  P = (\cos x,\ \mathrm{sen}\,x).
+\]
+A tangente é lida no eixo vertical que passa por $(1, 0)$.
+
+\begin{center}
+  \begin{tikzpicture}[font=\sffamily\small, scale=2.1]
+    \draw[->, cinza] (-1.25,0) -- (1.45,0) node[right] {$\cos$};
+    \draw[->, cinza] (0,-1.2) -- (0,1.3) node[above] {$\mathrm{sen}$};
+    \draw[thick, primaria] (0,0) circle (1);
+    \draw[cinza] (1,-0.4) -- (1,1.15);
+    \coordinate (P) at ({cos(40)},{sin(40)});
+    \draw[thick] (0,0) -- (P);
+    \draw[dashed, cinza] (0,0) -- (1,{tan(40)});
+    \draw[very thick, secundaria] ({cos(40)},0) -- (P);
+    \draw[very thick, corAtencao] (0,0) -- ({cos(40)},0);
+    \draw[very thick, destaque] (1,0) -- (1,{tan(40)});
+    \fill (P) circle (0.9pt) node[above left] {$P$};
+    \draw (0.22,0) arc (0:40:0.22); \node at (0.3,0.11) {$x$};
+    \node[secundaria, right] at ({cos(40)},0.32) {$\mathrm{sen}\,x$};
+    \node[corAtencao, below] at (0.38,0) {$\cos x$};
+    \node[destaque, right] at (1,{tan(40)/2}) {$\mathrm{tg}\,x$};
+    \node[below right] at (1,0) {$1$};
+  \end{tikzpicture}
+\end{center}
+
+\begin{definicao}[As seis razões]
+  \[
+    \mathrm{tg}\,x = \frac{\mathrm{sen}\,x}{\cos x},\quad
+    \mathrm{cotg}\,x = \frac{\cos x}{\mathrm{sen}\,x},\quad
+    \sec x = \frac{1}{\cos x},\quad
+    \mathrm{cossec}\,x = \frac{1}{\mathrm{sen}\,x},
+  \]
+  cada uma definida onde o denominador não se anula.
+\end{definicao}
+
+\begin{center}
+  \renewcommand{\arraystretch}{1.5}
+  \begin{tabular}{cccccc}
+    \cabtab \cab{$x$} & \cab{$0$} & \cab{$\frac{\pi}{6}$} & \cab{$\frac{\pi}{4}$} & \cab{$\frac{\pi}{3}$} & \cab{$\frac{\pi}{2}$} \\
+    $\mathrm{sen}\,x$ & $0$ & $\frac12$ & $\frac{\sqrt2}{2}$ & $\frac{\sqrt3}{2}$ & $1$ \\
+    $\cos x$ & $1$ & $\frac{\sqrt3}{2}$ & $\frac{\sqrt2}{2}$ & $\frac12$ & $0$ \\
+    $\mathrm{tg}\,x$ & $0$ & $\frac{\sqrt3}{3}$ & $1$ & $\sqrt3$ & --- \\
+  \end{tabular}
+\end{center}
+
+\begin{dica}[Sinais por quadrante]
+  O seno é a ordenada (positivo nos quadrantes 1 e 2); o cosseno é a abscissa (positivo
+  nos quadrantes 1 e 4); a tangente é positiva nos quadrantes 1 e 3. Valores de outros
+  quadrantes se obtêm por simetria: $\mathrm{sen}(\pi - x) = \mathrm{sen}\,x$,
+  $\cos(\pi - x) = -\cos x$, $\mathrm{sen}(-x) = -\mathrm{sen}\,x$, $\cos(-x) = \cos x$.
+\end{dica}
+
+\section{Identidades}
+
+\begin{teorema}[Relação fundamental]
+  Para todo $x \in \mathbb{R}$, \quad $\mathrm{sen}^2 x + \cos^2 x = 1$.
+\end{teorema}
+
+\begin{proof}
+  O ponto $P = (\cos x, \mathrm{sen}\,x)$ está no círculo de raio 1, cuja equação é
+  $X^2 + Y^2 = 1$ (Pitágoras, Capítulo~4).
+\end{proof}
+
+Dividindo a relação fundamental por $\cos^2 x$ ou por $\mathrm{sen}^2 x$, obtemos
+$1 + \mathrm{tg}^2 x = \sec^2 x$ e $1 + \mathrm{cotg}^2 x = \mathrm{cossec}^2 x$.
+
+\begin{propriedade}[Soma de arcos e arco duplo]
+  \begin{align*}
+    \mathrm{sen}(a \pm b) &= \mathrm{sen}\,a \cos b \pm \cos a\, \mathrm{sen}\,b \\
+    \cos(a \pm b) &= \cos a \cos b \mp \mathrm{sen}\,a\, \mathrm{sen}\,b \\
+    \mathrm{sen}\,2a &= 2\,\mathrm{sen}\,a \cos a \\
+    \cos 2a &= \cos^2 a - \mathrm{sen}^2 a = 1 - 2\,\mathrm{sen}^2 a = 2\cos^2 a - 1
+  \end{align*}
+\end{propriedade}
+
+\begin{exemplo}[Um ângulo não tabelado]
+  Calcule $\cos 15^\circ$.
+  \begin{resolucao}
+    $\cos(45^\circ - 30^\circ) = \frac{\sqrt2}{2}\cdot\frac{\sqrt3}{2} + \frac{\sqrt2}{2}\cdot\frac12
+    = \dfrac{\sqrt6 + \sqrt2}{4} \approx 0{,}966$.
+  \end{resolucao}
+\end{exemplo}
+
+\begin{exemplo}[Dado o seno, achar o resto]
+  Sabendo que $\mathrm{sen}\,x = \frac35$ e $\frac{\pi}{2} < x < \pi$, calcule $\cos x$ e $\mathrm{tg}\,x$.
+  \begin{resolucao}
+    $\cos^2 x = 1 - \frac{9}{25} = \frac{16}{25}$; no 2.º quadrante o cosseno é negativo,
+    logo $\cos x = -\frac45$ e $\mathrm{tg}\,x = \frac{3/5}{-4/5} = -\frac34$.
+  \end{resolucao}
+\end{exemplo}
+
+\section{Equações trigonométricas}
+
+Uma equação como $\mathrm{sen}\,x = \frac12$ tem \textbf{infinitas} soluções, porque o seno
+se repete a cada $2\pi$. A estratégia é: (1) achar as soluções em uma volta, usando o
+círculo; (2) somar $2k\pi$, $k \in \mathbb{Z}$.
+
+\begin{exemplo}[Seno igual a um meio]
+  Resolva $\mathrm{sen}\,x = \frac12$ em $\mathbb{R}$.
+  \begin{resolucao}
+    Em $[0, 2\pi)$, o seno vale $\frac12$ em $x = \frac{\pi}{6}$ e no simétrico
+    $x = \pi - \frac{\pi}{6} = \frac{5\pi}{6}$. Logo
+    $S = \left\{\frac{\pi}{6} + 2k\pi \ \text{ou}\ \frac{5\pi}{6} + 2k\pi,\ k \in \mathbb{Z}\right\}$.
+  \end{resolucao}
+\end{exemplo}
+
+\begin{atencao}[Não divida por uma função que pode ser zero]
+  Em $\mathrm{sen}\,x \cos x = \mathrm{sen}\,x$, cancelar $\mathrm{sen}\,x$ perde as soluções com
+  $\mathrm{sen}\,x = 0$. Faça $\mathrm{sen}\,x(\cos x - 1) = 0$ e analise cada fator.
+\end{atencao}
+
+\section{Gráficos e transformações}
+
+\begin{center}
+  \begin{tikzpicture}[font=\sffamily\small]
+    \begin{axis}[esquenta, width=12cm, height=4.6cm, xmin=-0.3, xmax=6.9, ymin=-1.5, ymax=1.5,
+                 xtick={1.5708,3.1416,4.7124,6.2832},
+                 xticklabels={$\frac{\pi}{2}$,$\pi$,$\frac{3\pi}{2}$,$2\pi$}, ytick={-1,1}]
+      \addplot[domain=0:6.6, samples=120, very thick, primaria] {sin(deg(x))};
+      \addplot[domain=0:6.6, samples=120, very thick, secundaria, dashed] {cos(deg(x))};
+      \node[primaria] at (axis cs:2.2,1.25) {$\mathrm{sen}\,x$};
+      \node[secundaria] at (axis cs:0.5,1.25) {$\cos x$};
+    \end{axis}
+  \end{tikzpicture}
+\end{center}
+
+\begin{propriedade}[O modelo $y = A + B\,\mathrm{sen}(kx + c)$]
+  Com $B \neq 0$ e $k > 0$:
+  \begin{itemize}
+    \item $A$ é a \textbf{linha média} (desloca o gráfico na vertical);
+    \item $|B|$ é a \textbf{amplitude}: a imagem é $[A - |B|,\ A + |B|]$;
+    \item o \textbf{período} é $T = \dfrac{2\pi}{k}$;
+    \item $c$ produz um \textbf{deslocamento de fase} de $-\frac{c}{k}$ na horizontal.
+  \end{itemize}
+  O mesmo vale para o cosseno.
+\end{propriedade}
+
+\begin{exemplo}[Maré]
+  A altura da maré num porto é modelada por $h(t) = 2 + 1{,}5\cos\left(\frac{\pi t}{6}\right)$,
+  com $t$ em horas. Encontre as alturas máxima e mínima e o intervalo entre duas marés altas.
+  \begin{resolucao}
+    Máxima $2 + 1{,}5 = 3{,}5$\,m; mínima $2 - 1{,}5 = 0{,}5$\,m. Período
+    $T = \frac{2\pi}{\pi/6} = 12$ horas.
+    \begin{center}
+      \begin{tikzpicture}[font=\sffamily\small]
+        \begin{axis}[esquenta, width=9cm, height=4.2cm, xmin=0, xmax=25, ymin=0, ymax=4,
+                     xtick={0,6,12,18,24}, ytick={0.5,2,3.5}, xlabel={$t$}]
+          \addplot[domain=0:24, samples=120, very thick, primaria] {2 + 1.5*cos(deg(pi*x/6))};
+          \addplot[dashed, cinza] coordinates {(0,2) (24,2)};
+        \end{axis}
+      \end{tikzpicture}
+    \end{center}
+  \end{resolucao}
+\end{exemplo}
+
+\section{Funções trigonométricas inversas}
+
+O seno não é injetor em $\mathbb{R}$; para invertê-lo, \textbf{restringimos o domínio}
+a um intervalo onde ele é bijetor (Capítulo~4):
+
+\begin{definicao}[Arco seno, arco cosseno e arco tangente]
+  \begin{itemize}
+    \item $y = \arcsen x \iff \mathrm{sen}\,y = x$ e $y \in \left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$, \ com $x \in [-1, 1]$;
+    \item $y = \arccos x \iff \cos y = x$ e $y \in [0, \pi]$, \ com $x \in [-1, 1]$;
+    \item $y = \arctg x \iff \mathrm{tg}\,y = x$ e $y \in \left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$, \ com $x \in \mathbb{R}$.
+  \end{itemize}
+\end{definicao}
+
+\begin{center}
+  \begin{tikzpicture}[font=\sffamily\small]
+    \begin{axis}[esquenta, width=8cm, height=5cm, xmin=-6, xmax=6, ymin=-2, ymax=2,
+                 xtick={-4,-2,2,4}, ytick={-1.5708,1.5708},
+                 yticklabels={$-\frac{\pi}{2}$,$\frac{\pi}{2}$}]
+      \addplot[domain=-6:6, samples=100, very thick, primaria] {rad(atan(x))};
+      \addplot[dashed, corAtencao] coordinates {(-6,1.5708) (6,1.5708)};
+      \addplot[dashed, corAtencao] coordinates {(-6,-1.5708) (6,-1.5708)};
+      \node[primaria] at (axis cs:3.5,0.6) {$y = \arctg x$};
+    \end{axis}
+  \end{tikzpicture}
+\end{center}
+
+\noindent O gráfico de $\arctg x$ tem as assíntotas horizontais $y = \pm\frac{\pi}{2}$, e
+no Cálculo ele aparece como uma integral importante: $\int \frac{dx}{1 + x^2} = \arctg x + C$.
+
+\begin{curiosidade}[Medindo o inacessível]
+  Por volta de 1850, a trigonometria permitiu estimar a altura do Everest a partir de
+  ângulos medidos a mais de 150\,km de distância, sem que ninguém tivesse chegado ao topo.
+  Bastaram um teodolito, uma linha de base bem medida e a tangente.
+\end{curiosidade}
+
+\begin{erroscomuns}
+  \erro{$\mathrm{sen}(a + b) = \mathrm{sen}\,a + \mathrm{sen}\,b$}{$\mathrm{sen}\,a\cos b + \cos a\,\mathrm{sen}\,b$}
+  \erro{$\mathrm{sen}\,2x = 2\,\mathrm{sen}\,x$}{$\mathrm{sen}\,2x = 2\,\mathrm{sen}\,x\cos x$}
+  \erro{$\mathrm{sen}^{-1}x = \frac{1}{\mathrm{sen}\,x}$}{$\mathrm{sen}^{-1}x$ costuma denotar $\arcsen x$; $\frac{1}{\mathrm{sen}\,x} = \mathrm{cossec}\,x$}
+  \erro{$\mathrm{sen}\,x = \frac12$ só tem $x = \frac{\pi}{6}$}{há infinitas soluções: $\frac{\pi}{6} + 2k\pi$ e $\frac{5\pi}{6} + 2k\pi$}
+  \erro{período de $\mathrm{sen}(3x)$ é $6\pi$}{$T = \frac{2\pi}{3}$}
+  \erro{calculadora em graus no Cálculo}{use radianos}
+\end{erroscomuns}
+
+\begin{resumo}
+  \begin{itemize}
+    \item $\pi$ rad $= 180^\circ$ e $\theta = \ell / r$.
+    \item $P = (\cos x, \mathrm{sen}\,x)$ e $\mathrm{sen}^2 x + \cos^2 x = 1$.
+    \item $\mathrm{sen}\,2a = 2\,\mathrm{sen}\,a\cos a$ e $\cos 2a = \cos^2 a - \mathrm{sen}^2 a$.
+    \item Em $A + B\,\mathrm{sen}(kx + c)$: linha média $A$, amplitude $|B|$ e período $\frac{2\pi}{k}$.
+    \item As inversas exigem domínio restrito: $\arcsen$ e $\arctg$ dão valores em $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$; $\arccos$ dá valores em $[0, \pi]$.
+  \end{itemize}
+\end{resumo}
+
+\section{Exercícios}
+
+% q1119
+\begin{exercicio}[Noções da Matemática]
+  Calcule as medidas em radianos dos arcos de medidas $15^{\circ}$, $18^{\circ}$, $20^{\circ}$ e $50^{\circ}$.
+\tcblower
+  $\frac{\pi}{12}$, $\frac{\pi}{10}$, $\frac{\pi}{9}$ e $\frac{5\pi}{18}$.
+\end{exercicio}
+
+% q1117
+\begin{exercicio}[Noções da Matemática]
+  Numa circunferência de raio $r$, o arco $\overset{\frown}{AB}$, de comprimento $5$ cm,
+  mede $2$ rad. Em outra circunferência, de raio $R$, o arco $\overset{\frown}{CD}$, de
+  comprimento $5$ cm, mede $3$ rad. Determine a razão $\dfrac{r}{R}$.
+\tcblower
+  $r = \frac52$ e $R = \frac53$, logo $\frac{r}{R} = \frac32$.
+\end{exercicio}
+
+% q6292 (figura redesenhada)
+\begin{exercicio}[Enem 2017]
+  Raios de luz solar estão atingindo a superfície de um lago formando um ângulo $x$ com a
+  sua superfície, conforme indica a figura.
+
+  Em determinadas condições, pode-se supor que a intensidade luminosa desses raios, na
+  superfície do lago, seja dada aproximadamente por $I(x) = k \cdot \mathrm{sen}(x)$, sendo
+  $k$ uma constante, e supondo-se que $x$ está entre $0^\circ$ e $90^\circ$.
+  \begin{center}
+    \begin{tikzpicture}[font=\sffamily\small]
+      \fill[primaria!15] (0,0) rectangle (5,-0.5);
+      \draw[thick, primaria] (0,0) -- (5,0);
+      \foreach \d in {0,0.5,1} \draw[->, thick, destaque] (1+\d,2.2) -- (2.6+\d,0.02);
+      \draw (2.1,0) arc (180:126:0.5);
+      \node at (2.0,0.3) {$x$};
+      \node[primaria] at (4.3,-0.25) {lago};
+    \end{tikzpicture}
+  \end{center}
+  Quando $x = 30^\circ$, a intensidade luminosa se reduz a qual percentual de seu valor máximo?
+  \begin{alternativas*}
+    \item 33\% \item 50\% \item 57\% \item 70\% \item 86\%
+  \end{alternativas*}
+\tcblower
+  (B) O máximo é $k$ (em $x = 90^\circ$); $I(30^\circ) = k \cdot \frac12$.
+\end{exercicio}
+
+% q2226
+\begin{exercicio}[Noções da Matemática]
+  Dado $\mathrm{sen}\,x = -0{,}60$, calcule as demais razões trigonométricas de $x$.
+\tcblower
+  3.º quadrante: $\cos x = -0{,}80$, $\mathrm{tg}\,x = 0{,}75$, $\mathrm{cotg}\,x \approx 1{,}33$,
+  $\sec x = -1{,}25$, $\mathrm{cossec}\,x \approx -1{,}67$. 4.º quadrante: $\cos x = 0{,}80$,
+  $\mathrm{tg}\,x = -0{,}75$, $\mathrm{cotg}\,x \approx -1{,}33$, $\sec x = 1{,}25$,
+  $\mathrm{cossec}\,x \approx -1{,}67$.
+\end{exercicio}
+
+% q3304
+\begin{exercicio}[Noções da Matemática]
+  Calcule $\mathrm{sen}\,105^{\circ}$.
+\tcblower
+  $\mathrm{sen}(60^\circ + 45^\circ) = \frac{\sqrt3}{2}\cdot\frac{\sqrt2}{2} + \frac12\cdot\frac{\sqrt2}{2} = \frac{\sqrt6 + \sqrt2}{4}$.
+\end{exercicio}
+
+% q3437
+\begin{exercicio}[Noções da Matemática]
+  Determine $\mathrm{sen}\,2a$, dados $\mathrm{sen}\,a = \dfrac{1}{3}$ e $\dfrac{\pi}{2} < a < \pi$.
+\tcblower
+  $\cos a = -\frac{2\sqrt2}{3}$, logo $\mathrm{sen}\,2a = 2 \cdot \frac13 \cdot \left(-\frac{2\sqrt2}{3}\right) = -\frac{4\sqrt2}{9}$.
+\end{exercicio}
+
+% q2641
+\begin{exercicio}[Noções da Matemática]
+  Resolva cada uma das equações dadas abaixo no conjunto-universo $U = \mathbb{R}$.
+  \begin{itens}(2)
+    \task $\mathrm{sen}\,x = \dfrac{\sqrt{3}}{2}$
+    \task $\mathrm{sen}\left(2x - \dfrac{\pi}{4}\right) = \dfrac{\sqrt{2}}{2}$
+    \task $\mathrm{sen}\,x = \dfrac{1}{5}$
+    \task $\mathrm{sen}(2x + 4) = \dfrac{1}{3}$
+  \end{itens}
+\tcblower
+  a) $x = \frac{\pi}{3} + 2k\pi$ ou $x = \frac{2\pi}{3} + 2k\pi$ \quad
+  b) $x = \frac{\pi}{4} + k\pi$ ou $x = \frac{\pi}{2} + k\pi$ \quad
+  c) $x = \arcsen\frac15 + 2k\pi$ ou $x = \pi - \arcsen\frac15 + 2k\pi$ \quad
+  d) $x = -2 + \frac12\arcsen\frac13 + k\pi$ ou $x = \frac{\pi}{2} - 2 - \frac12\arcsen\frac13 + k\pi$
+  (sempre com $k \in \mathbb{Z}$).
+\end{exercicio}
+
+% q4351
+\begin{exercicio}[Noções da Matemática]
+  Calcule o período das seguintes funções:
+  \begin{itens}(2)
+    \task $f(x) = \mathrm{sen}\,4x$
+    \task $f(x) = 2\cdot\cos\dfrac{x}{2}$
+    \task $f(x) = \mathrm{tg}\left(3x - \dfrac{\pi}{4}\right)$
+    \task $f(x) = 1 + \mathrm{cotg}\left(\dfrac{2x}{3}\right)$
+    \task $f(x) = -1 + 3\sec\dfrac{3x}{2}$
+    \task $f(x) = \mathrm{cossec}(2\pi x)$
+    \task $f(x) = \mathrm{tg}\left(\dfrac{\pi x}{5}\right)$
+    \task $f(x) = 5 + 4\,\mathrm{sen}(nx)$, $n \neq 0$
+  \end{itens}
+\tcblower
+  a) $\frac{\pi}{2}$ \quad b) $4\pi$ \quad c) $\frac{\pi}{3}$ \quad d) $\frac{3\pi}{2}$ \quad
+  e) $\frac{4\pi}{3}$ \quad f) $1$ \quad g) $5$ \quad h) $\frac{2\pi}{|n|}$
+  (tangente e cotangente têm período básico $\pi$).
+\end{exercicio}
+
+% q4353
+\begin{exercicio}[Noções da Matemática]
+  Sabe-se que a função definida por $f(x) = A\,\mathrm{sen}(kx)$ tem período $6\pi$ e
+  conjunto imagem $[-4;\,4]$. Determine essa função.
+\tcblower
+  $|A| = 4$ e $\frac{2\pi}{k} = 6\pi \Rightarrow k = \frac13$: \ $f(x) = 4\,\mathrm{sen}\frac{x}{3}$ ou $f(x) = -4\,\mathrm{sen}\frac{x}{3}$.
+\end{exercicio}
+
+% q6325
+\begin{exercicio}[Enem 2017]
+  Um cientista, em seus estudos para modelar a pressão arterial de uma pessoa, utiliza uma
+  função do tipo $P(t) = A + B\cos(kt)$ em que $A$, $B$ e $K$ são constantes reais positivas
+  e $t$ representa a variável tempo, medida em segundo. Considere que um batimento cardíaco
+  representa o intervalo de tempo entre duas sucessivas pressões máximas.
+
+  Ao analisar um caso específico, o cientista obteve os dados:
+  \begin{center}
+    \begin{tabular}{lc}
+      Pressão mínima & 78 \\
+      Pressão máxima & 120 \\
+      Número de batimentos cardíacos por minuto & 90 \\
+    \end{tabular}
+  \end{center}
+  A função $P(t)$ obtida, por este cientista, ao analisar o caso específico foi
+  \begin{alternativas*}
+    \item $P(t) = 99 + 21\cos(3\pi t)$ \item $P(t) = 78 + 42\cos(3\pi t)$
+    \item $P(t) = 99 + 21\cos(2\pi t)$ \item $P(t) = 99 + 21\cos(t)$
+    \item $P(t) = 78 + 42\cos(t)$
+  \end{alternativas*}
+\tcblower
+  (A) $A = \frac{120 + 78}{2} = 99$, $B = \frac{120 - 78}{2} = 21$. Com 90 batimentos por minuto,
+  $T = \frac{60}{90} = \frac23$\,s, e $k = \frac{2\pi}{T} = 3\pi$.
+\end{exercicio}
+
+% q6903
+\begin{exercicio}[Enem PPL 2023]
+  Na modelagem e no estudo de fenômenos periódicos, em geral, os modelos associados fazem uso
+  de funções trigonométricas. Nesse sentido, considere um experimento, realizado em
+  laboratório, em que uma planta foi colocada em uma estufa, onde a temperatura é controlável.
+  O experimento consiste em observar alterações nas características dessa planta ao ser
+  submetida a variações de temperatura. Durante 24 horas, a temperatura $T(x)$ da estufa
+  variou de acordo com a função $T(x) = 20 - 10\,\mathrm{sen}\left(\pi \cdot \dfrac{x}{4}\right)$,
+  em que $x$ é medido em hora, variando no intervalo $0 \leq x \leq 24$.
+
+  Durante esse experimento, quantas vezes a temperatura na estufa atingiu o seu valor mínimo?
+  \begin{alternativas*}
+    \item 1 \item 3 \item 4 \item 5 \item 7
+  \end{alternativas*}
+\tcblower
+  (B) O mínimo ocorre quando $\mathrm{sen}\frac{\pi x}{4} = 1$, isto é, $\frac{\pi x}{4} = \frac{\pi}{2} + 2k\pi$,
+  ou $x = 2 + 8k$: $x = 2, 10, 18$.
+\end{exercicio}
+
+% q6232
+\begin{exercicio}[Enem 2015]
+  Segundo o Instituto Brasileiro de Geografia e Estatística (IBGE), produtos sazonais são
+  aqueles que apresentam ciclos bem definidos de produção, consumo e preço. Resumidamente,
+  existem épocas do ano em que a sua disponibilidade nos mercados varejistas ora é escassa,
+  com preços elevados, ora é abundante, com preços mais baixos, o que ocorre no mês de
+  produção máxima da safra.
+
+  A partir de uma série histórica, observou-se que o preço $P$, em reais, do quilograma de um
+  certo produto sazonal pode ser descrito pela função
+  $P(x) = 8 + 5\cos\left(\dfrac{\pi x - \pi}{6}\right)$, onde $x$ representa o mês do ano,
+  sendo $x = 1$ associado ao mês de janeiro, $x = 2$ ao mês de fevereiro, e assim
+  sucessivamente, até $x = 12$ associado ao mês de dezembro.
+
+  {\small Disponível em: www.ibge.gov.br. Acesso em: 2 ago. 2012 (adaptado).}
+
+  Na safra, o mês de produção máxima desse produto é
+  \begin{alternativas*}
+    \item janeiro. \item abril. \item junho. \item julho. \item outubro.
+  \end{alternativas*}
+\tcblower
+  (D) Produção máxima $\Leftrightarrow$ preço mínimo $\Leftrightarrow \cos = -1$:
+  $\frac{\pi x - \pi}{6} = \pi \Rightarrow x = 7$.
+\end{exercicio}
+
+% q7134
+\begin{exercicio}[Enem PPL 2015]
+  Um técnico precisa consertar o termostato do aparelho de ar-condicionado de um escritório,
+  que está desregulado. A temperatura $T$, em graus Celsius, no escritório, varia de acordo
+  com a função $T(h) = A + B\,\mathrm{sen}\left(\dfrac{\pi}{12}(h - 12)\right)$, sendo $h$ o
+  tempo, medido em horas, a partir da meia-noite ($0 \leq h < 24$) e $A$ e $B$ os parâmetros
+  que o técnico precisa regular. Os funcionários do escritório pediram que a temperatura
+  máxima fosse 26\,$^\circ$C, a mínima 18\,$^\circ$C, e que durante a tarde a temperatura
+  fosse menor do que durante a manhã.
+
+  Quais devem ser os valores de $A$ e de $B$ para que o pedido dos funcionários seja atendido?
+  \begin{alternativas*}
+    \item $A = 18$ e $B = 8$ \item $A = 22$ e $B = -4$ \item $A = 22$ e $B = 4$
+    \item $A = 26$ e $B = -8$ \item $A = 26$ e $B = 8$
+  \end{alternativas*}
+\tcblower
+  (B) $A = \frac{26 + 18}{2} = 22$ e $|B| = 4$. À tarde ($12 < h < 24$) o seno é positivo;
+  para a temperatura ficar abaixo da média, $B < 0$.
+\end{exercicio}
+
+% q5992
+\begin{exercicio}[Enem 2010]
+  Um satélite de telecomunicações, $t$ minutos após ter atingido sua órbita, está a $r$
+  quilômetros de distância do centro da Terra. Quando $r$ assume seus valores máximo e
+  mínimo, diz-se que o satélite atingiu o \textit{apogeu} e o \textit{perigeu},
+  respectivamente. Suponha que, para esse satélite, o valor de $r$ em função de $t$ seja dado por
+  \[
+    r(t) = \dfrac{5\,865}{1 + 0{,}15 \times \cos(0{,}06t)}
+  \]
+  Um cientista monitora o movimento desse satélite para controlar o seu afastamento do
+  centro da Terra. Para isso, ele precisa calcular a soma dos valores de $r$, no
+  \textit{apogeu} e no \textit{perigeu}, representada por $S$.
+
+  O cientista deveria concluir que, periodicamente, $S$ atinge o valor de
+  \begin{alternativas*}
+    \item 12\,765 km. \item 12\,000 km. \item 11\,730 km. \item 10\,965 km. \item 5\,865 km.
+  \end{alternativas*}
+\tcblower
+  (B) Com $\cos = -1$: $r = \frac{5865}{0{,}85} = 6900$; com $\cos = 1$: $r = \frac{5865}{1{,}15} = 5100$.
+  Soma: $12\,000$ km.
+\end{exercicio}
+
+% q2644
+\begin{exercicio}[Noções da Matemática]
+  Dê o valor de:
+  \begin{itens}(4)
+    \task $\arcsen\dfrac{1}{2}$
+    \task $\arcsen\left(-\dfrac{\sqrt{3}}{2}\right)$
+    \task $\arccos(-1)$
+    \task $\arccos\left(-\dfrac{\sqrt{2}}{2}\right)$
+    \task $\arctg(-\sqrt{3})$
+    \task $\arctg(-1)$
+    \task $\mathrm{arc\,cotg}\left(-\dfrac{\sqrt{3}}{3}\right)$
+    \task $\mathrm{arc\,cotg}(-1)$
+  \end{itens}
+\tcblower
+  a) $\frac{\pi}{6}$ \quad b) $-\frac{\pi}{3}$ \quad c) $\pi$ \quad d) $\frac{3\pi}{4}$ \quad
+  e) $-\frac{\pi}{3}$ \quad f) $-\frac{\pi}{4}$ \quad g) $\frac{2\pi}{3}$ \quad h) $\frac{3\pi}{4}$
+\end{exercicio}
+
+% q2643
+\begin{exercicio}[Noções da Matemática]
+  Sendo $x = \arcsen\dfrac{12}{13}$, calcule $\mathrm{tg}\,x$.
+\tcblower
+  $x \in \left[0, \frac{\pi}{2}\right]$, $\cos x = \frac{5}{13}$, e $\mathrm{tg}\,x = \frac{12}{5}$.
+\end{exercicio}
