@@ -1,0 +1,463 @@
+% =====================================================================
+%  Capítulo 7 — Ponte para o Cálculo
+%  Exercícios: todos do banco de questões (ids anotados em comentário).
+% =====================================================================
+\chapter{Ponte para o Cálculo}
+
+\begin{objetivos}
+  \begin{itemize}
+    \item trabalhar com sequências, PA e PG e suas somas;
+    \item entender a soma de uma PG infinita como um processo que \emph{converge};
+    \item calcular taxas médias de variação e interpretá-las como inclinação de secantes;
+    \item ter uma noção intuitiva de limite, a partir de tabelas e gráficos;
+    \item ver a reta secante ``virar'' tangente: a ideia de derivada.
+  \end{itemize}
+\end{objetivos}
+
+\section{Do médio ao instantâneo}
+
+\begin{motivacao}
+  Um carro percorre 120\,km em 2 horas: a velocidade \emph{média} é 60\,km/h. Mas o
+  velocímetro, em cada instante, mostra outro número: a velocidade \emph{instantânea}.
+  Como calcular uma velocidade ``num instante'', se num instante não se percorre distância
+  nenhuma e não passa tempo nenhum? Essa pergunta, que intrigou os gregos (com os paradoxos
+  de Zenão), só foi respondida no século XVII, com a ideia de \textbf{limite}.
+\end{motivacao}
+
+\begin{nocalculo}
+  Este capítulo é um \emph{trailer} do Cálculo~I. Os três grandes conceitos da disciplina,
+  limite, derivada e integral, nascem de ideias que você verá aqui: somar infinitas parcelas,
+  aproximar uma quantidade por outras cada vez melhores e trocar ``média'' por ``instantânea''.
+\end{nocalculo}
+
+\section{Sequências}
+
+\begin{definicao}[Sequência]
+  Uma \textbf{sequência} é uma função $a\colon \mathbb{N}^* \to \mathbb{R}$; escrevemos
+  $a_n$ no lugar de $a(n)$ e listamos $(a_1, a_2, a_3, \ldots)$.
+\end{definicao}
+
+\subsection{Progressão aritmética}
+
+\begin{definicao}[PA]
+  Uma \textbf{progressão aritmética} de razão $r$ é uma sequência em que cada termo é o
+  anterior \emph{somado} a $r$: $a_{n+1} = a_n + r$. Então
+  \[
+    a_n = a_1 + (n - 1)r
+    \qquad\text{e}\qquad
+    S_n = \frac{(a_1 + a_n)\,n}{2}.
+  \]
+\end{definicao}
+
+\begin{dica}[PA é função afim]
+  $a_n = r\,n + (a_1 - r)$ é uma função afim restrita aos naturais: os pontos $(n, a_n)$
+  ficam sobre uma reta de coeficiente angular $r$ (Capítulo~5).
+\end{dica}
+
+\begin{proof}[Ideia da fórmula da soma (Gauss)]
+  Escreva $S_n$ em ordem crescente e em ordem decrescente e some termo a termo: cada par
+  vale $a_1 + a_n$, e há $n$ pares, logo $2S_n = (a_1 + a_n)n$.
+\end{proof}
+
+\subsection{Progressão geométrica}
+
+\begin{definicao}[PG]
+  Uma \textbf{progressão geométrica} de razão $q$ é uma sequência em que cada termo é o
+  anterior \emph{multiplicado} por $q$: $a_{n+1} = a_n \cdot q$. Então
+  \[
+    a_n = a_1\,q^{\,n-1}
+    \qquad\text{e}\qquad
+    S_n = a_1\,\frac{q^n - 1}{q - 1} \quad (q \neq 1).
+  \]
+\end{definicao}
+
+\begin{dica}[PG é exponencial]
+  $a_n = \frac{a_1}{q}\cdot q^n$: uma PG de termos positivos é uma função exponencial
+  restrita aos naturais. Juros compostos, meia-vida e bactérias se duplicando são PGs.
+\end{dica}
+
+\section{Somando infinitas parcelas}
+
+\begin{curiosidade}[O paradoxo de Zenão]
+  Para atravessar uma sala, você precisa antes chegar à metade; depois, à metade do que
+  falta; depois, à metade do que ainda falta\ldots\ São infinitas etapas. Zenão concluía
+  que o movimento seria impossível. A Matemática responde: infinitas parcelas podem ter
+  soma \textbf{finita}:
+  \[
+    \frac12 + \frac14 + \frac18 + \frac1{16} + \cdots = 1.
+  \]
+\end{curiosidade}
+
+\begin{center}
+  \begin{tikzpicture}[font=\sffamily\small, xscale=10, yscale=1]
+    \foreach \a/\b/\c in {0/0.5/primaria, 0.5/0.75/secundaria, 0.75/0.875/destaque,
+                          0.875/0.9375/primaria, 0.9375/0.96875/secundaria,
+                          0.96875/0.984375/destaque}
+      \fill[\c!85] (\a,0) rectangle (\b,0.7);
+    \draw (0,0) rectangle (1,0.7);
+    \node[white] at (0.25,0.35) {$\frac12$};
+    \node[white] at (0.625,0.35) {$\frac14$};
+    \node at (0.8125,0.35) {$\frac18$};
+    \node[below] at (0,0) {0};
+    \node[below] at (1,0) {1};
+  \end{tikzpicture}
+\end{center}
+
+\noindent As somas parciais são $S_1 = 0{,}5$, $S_2 = 0{,}75$, $S_3 = 0{,}875$,
+$S_n = 1 - \frac{1}{2^n}$. Quando $n$ cresce, $\frac{1}{2^n}$ fica tão pequeno quanto se
+queira, e $S_n$ se aproxima de $1$. Dizemos que a soma \textbf{converge} para $1$.
+
+\begin{teorema}[Soma da PG infinita]
+  Se $|q| < 1$, as somas parciais de $a_1 + a_1 q + a_1 q^2 + \cdots$ se aproximam de
+  \[
+    S_\infty = \frac{a_1}{1 - q}.
+  \]
+\end{teorema}
+
+\begin{proof}
+  $S_n = a_1\,\dfrac{1 - q^n}{1 - q}$. Com $|q| < 1$, $q^n$ se aproxima de $0$ quando $n$
+  cresce, e $S_n$ se aproxima de $\dfrac{a_1}{1 - q}$.
+\end{proof}
+
+\begin{exemplo}[Dízima periódica]
+  Mostre que $0{,}999\ldots = 1$.
+  \begin{resolucao}
+    $0{,}999\ldots = \frac{9}{10} + \frac{9}{100} + \cdots$ é uma PG com $a_1 = \frac{9}{10}$ e
+    $q = \frac{1}{10}$: \ $S_\infty = \dfrac{9/10}{1 - 1/10} = 1$.
+  \end{resolucao}
+\end{exemplo}
+
+\begin{atencao}[Nem toda soma infinita converge]
+  Se $|q| \geq 1$, a soma da PG não converge: $1 + 2 + 4 + \cdots$ cresce sem limite, e
+  $1 - 1 + 1 - 1 + \cdots$ fica oscilando. A fórmula $\frac{a_1}{1-q}$ \textbf{não} se aplica.
+\end{atencao}
+
+\section{Taxa média de variação}
+
+\begin{definicao}[Taxa média de variação]
+  A taxa média de variação de $f$ entre $a$ e $b$ é
+  \[
+    \frac{\Delta f}{\Delta x} = \frac{f(b) - f(a)}{b - a}.
+  \]
+  Geometricamente, é o coeficiente angular da \textbf{reta secante} que passa por
+  $(a, f(a))$ e $(b, f(b))$.
+\end{definicao}
+
+\begin{exemplo}[Velocidade média]
+  Uma bola cai de modo que a distância percorrida é $s(t) = 5t^2$ (metros, com $t$ em
+  segundos). Calcule a velocidade média entre $t = 1$ e $t = 1 + h$ para $h = 1;\ 0{,}1;\ 0{,}01$.
+  \begin{resolucao}
+    $\dfrac{s(1 + h) - s(1)}{h} = \dfrac{5(1 + 2h + h^2) - 5}{h} = 10 + 5h$.
+    \begin{center}
+      \renewcommand{\arraystretch}{1.2}
+      \begin{tabular}{ccccc}
+        \cabtab \cab{$h$} & \cab{$1$} & \cab{$0{,}1$} & \cab{$0{,}01$} & \cab{$0{,}001$} \\
+        velocidade média (m/s) & $15$ & $10{,}5$ & $10{,}05$ & $10{,}005$ \\
+      \end{tabular}
+    \end{center}
+    Os valores se aproximam de $10$\,m/s: essa é a \textbf{velocidade instantânea} em $t = 1$.
+  \end{resolucao}
+\end{exemplo}
+
+\section{A ideia de limite}
+
+\begin{definicao}[Limite, versão intuitiva]
+  Escrevemos $\displaystyle\lim_{x \to a} f(x) = L$ quando os valores $f(x)$ ficam
+  \textbf{tão próximos de $L$ quanto quisermos}, desde que $x$ esteja suficientemente
+  próximo de $a$ (com $x \neq a$).
+\end{definicao}
+
+O valor de $f$ \emph{em} $a$ não importa; pode nem existir. Veja
+$f(x) = \dfrac{x^2 - 1}{x - 1}$, que não está definida em $x = 1$:
+\begin{center}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{ccccccc}
+    \cabtab \cab{$x$} & \cab{$0{,}9$} & \cab{$0{,}99$} & \cab{$0{,}999$} & \cab{$1{,}001$} & \cab{$1{,}01$} & \cab{$1{,}1$} \\
+    $f(x)$ & $1{,}9$ & $1{,}99$ & $1{,}999$ & $2{,}001$ & $2{,}01$ & $2{,}1$ \\
+  \end{tabular}
+\end{center}
+Pela tabela, $\lim_{x \to 1} f(x) = 2$. Algebricamente: para $x \neq 1$,
+$\frac{x^2 - 1}{x - 1} = \frac{(x - 1)(x + 1)}{x - 1} = x + 1$, que se aproxima de $2$.
+
+\begin{center}
+  \begin{tikzpicture}[font=\sffamily\small]
+    \begin{axis}[esquenta, width=6cm, height=5cm, xmin=-0.5, xmax=2.6, ymin=-0.3, ymax=3.6,
+                 xtick={1}, ytick={2}]
+      \addplot[domain=-0.3:2.4, very thick, primaria] {x + 1};
+      \addplot[dashed, cinza] coordinates {(1,0) (1,2) (0,2)};
+      \draw[very thick, primaria, fill=white] (axis cs:1,2) circle (2.5pt);
+    \end{axis}
+  \end{tikzpicture}
+\end{center}
+
+\section{A secante vira tangente}
+
+Juntando as duas últimas seções: a taxa média entre $a$ e $a + h$ é a inclinação de uma
+secante. Fazendo $h \to 0$, o segundo ponto desliza sobre a curva até o primeiro, e a
+secante se aproxima da \textbf{reta tangente} em $(a, f(a))$.
+
+\begin{center}
+  \begin{tikzpicture}[font=\sffamily\small]
+    \begin{axis}[esquenta, width=9cm, height=6cm, xmin=0, xmax=3.3, ymin=-0.5, ymax=8,
+                 xtick={1}, ytick=\empty]
+      \addplot[domain=0:2.8, very thick, primaria] {x^2};
+      % secantes por (1,1) e (1+h, (1+h)^2) para h = 1.5, 0.8, 0.3
+      \addplot[domain=0.3:3.2, thick, destaque!60] {(2+1.5)*(x-1) + 1};
+      \addplot[domain=0.3:3.2, thick, destaque!80] {(2+0.8)*(x-1) + 1};
+      \addplot[domain=0.3:3.2, thick, destaque] {(2+0.3)*(x-1) + 1};
+      \addplot[domain=0.2:3.2, very thick, corAtencao, dashed] {2*(x-1) + 1};
+      \fill[primaria] (axis cs:1,1) circle (2.5pt);
+      \fill[destaque] (axis cs:2.5,6.25) circle (2pt) (axis cs:1.8,3.24) circle (2pt) (axis cs:1.3,1.69) circle (2pt);
+      \node[corAtencao] at (axis cs:2.85,3.0) {tangente};
+      \node[primaria] at (axis cs:2.55,7.4) {$y = x^2$};
+    \end{axis}
+  \end{tikzpicture}
+\end{center}
+
+\begin{definicao}[Derivada (prévia)]
+  A \textbf{derivada} de $f$ em $a$ é o limite das taxas médias:
+  \[
+    f'(a) = \lim_{h \to 0} \frac{f(a + h) - f(a)}{h},
+  \]
+  quando esse limite existe. É a inclinação da reta tangente e a taxa de variação
+  \emph{instantânea} de $f$ em $a$.
+\end{definicao}
+
+\begin{exemplo}[Derivada de $x^2$]
+  Calcule $f'(a)$ para $f(x) = x^2$.
+  \begin{resolucao}
+    $\dfrac{(a + h)^2 - a^2}{h} = \dfrac{2ah + h^2}{h} = 2a + h \ \xrightarrow{\ h \to 0\ }\ 2a$.
+    Em $a = 1$, a tangente tem inclinação $2$, como na figura.
+  \end{resolucao}
+\end{exemplo}
+
+\begin{erroscomuns}
+  \erro{$\lim_{x \to a} f(x)$ é sempre $f(a)$}{o limite olha para perto de $a$, não para $a$}
+  \erro{$\frac{0}{0} = 0$ ou $= 1$}{$\frac00$ é indeterminado: simplifique antes}
+  \erro{toda soma infinita é infinita}{PG com $|q| < 1$ converge para $\frac{a_1}{1-q}$}
+  \erro{$0{,}999\ldots < 1$}{$0{,}999\ldots = 1$}
+  \erro{PG: $a_n = a_1 q^n$}{$a_n = a_1 q^{\,n-1}$}
+\end{erroscomuns}
+
+\begin{resumo}
+  \begin{itemize}
+    \item PA: $a_n = a_1 + (n - 1)r$ e $S_n = \frac{(a_1 + a_n)n}{2}$. PG: $a_n = a_1 q^{n-1}$ e $S_n = a_1\frac{q^n - 1}{q - 1}$.
+    \item Se $|q| < 1$: $S_\infty = \frac{a_1}{1 - q}$.
+    \item Taxa média $=\frac{f(b) - f(a)}{b - a}$, a inclinação da secante.
+    \item $\lim_{x \to a} f(x) = L$: $f(x)$ fica arbitrariamente perto de $L$ quando $x$ se aproxima de $a$.
+    \item Derivada: $f'(a) = \lim_{h \to 0}\frac{f(a + h) - f(a)}{h}$, a inclinação da tangente.
+  \end{itemize}
+\end{resumo}
+
+\section{Exercícios}
+
+% q2428
+\begin{exercicio}[A Matemática do Ensino Médio -- SBM]
+  Se $x_{n+1} = 2x_n$ e $x_1 = 3$, determine $x_n$.
+\tcblower
+  PG de razão 2: $x_n = 3 \cdot 2^{n-1}$.
+\end{exercicio}
+
+% q2102
+\begin{exercicio}[Noções da Matemática]
+  Calcule a soma dos 40 primeiros termos da PA $(-3;\,1;\,5;\,\ldots)$.
+\tcblower
+  $r = 4$, $a_{40} = -3 + 39 \cdot 4 = 153$, $S_{40} = \frac{(-3 + 153)\cdot 40}{2} = 3000$.
+\end{exercicio}
+
+% q5885
+\begin{exercicio}[Enem 2023]
+  O gerente de uma fábrica pretende comparar a evolução das vendas de dois produtos similares
+  (I e II). Para isso, passou a verificar o número de unidades vendidas de cada um desses
+  produtos em cada mês. Os resultados dessa verificação, para os meses de abril a junho, são
+  apresentados na tabela.
+  \begin{center}
+    \begin{tabular}{cccc}
+      \cabtab \cab{Produto} & \cab{Vendas em abril} & \cab{Vendas em maio} & \cab{Vendas em junho} \\
+      I & 80 & 90 & 100 \\
+      II & 190 & 170 & 150 \\
+    \end{tabular}
+  \end{center}
+  O gerente estava decidido a cessar a produção do produto II no mês seguinte àquele em que
+  as vendas do produto I superassem as do produto II.
+
+  Suponha que a variação na quantidade de unidades vendidas dos produtos I e II se manteve,
+  mês a mês, como no período representado na tabela.
+
+  Em qual mês o produto II parou de ser produzido?
+  \begin{alternativas*}
+    \item Junho. \item Julho. \item Agosto. \item Setembro. \item Outubro.
+  \end{alternativas*}
+\tcblower
+  (D) Duas PAs: I $= 80 + 10n$ e II $= 190 - 20n$ ($n = 0$ em abril). I $>$ II quando
+  $30n > 110$, ou seja, $n = 4$ (agosto: 120 contra 110). A produção para em setembro.
+\end{exercicio}
+
+% q6711
+\begin{exercicio}[Enem PPL 2019]
+  Em um município foi realizado um levantamento relativo ao número de médicos,
+  obtendo-se os dados:
+  \begin{center}
+    \begin{tabular}{cc}
+      \cabtab \cab{Ano} & \cab{Médicos} \\
+      1980 & 137 \\ 1985 & 162 \\ 1995 & 212 \\ 2010 & 287 \\
+    \end{tabular}
+  \end{center}
+  Tendo em vista a crescente demanda por atendimento médico na rede de saúde pública,
+  pretende-se promover a expansão, a longo prazo, do número de médicos desse município,
+  seguindo o comportamento de crescimento linear no período observado no quadro.
+
+  Qual a previsão do número de médicos nesse município para o ano 2040?
+  \begin{alternativas*}
+    \item 387 \item 424 \item 437 \item 574 \item 711
+  \end{alternativas*}
+\tcblower
+  (C) Taxa média constante: $\frac{162 - 137}{5} = 5$ médicos por ano.
+  $287 + 30 \cdot 5 = 437$.
+\end{exercicio}
+
+% q6825
+\begin{exercicio}[Enem PPL 2022]
+  As bactérias são microrganismos formados por uma única célula. Elas estão presentes em
+  praticamente todos os meios: no ar, na água, no solo ou no interior de outros seres vivos.
+  A forma de reprodução mais comum das bactérias é a assexuada por bipartição. Nesse
+  processo, cada uma delas tem seu DNA duplicado e, posteriormente, se divide em duas
+  células bacterianas.
+
+  De modo geral, em condições favoráveis, esse processo de bipartição se conclui a cada
+  20 minutos.
+
+  {\small Disponível em: www.sobiologia.com.br. Acesso em: 16 nov. 2013 (adaptado).}
+
+  Considere que, no instante $t = 0$, há uma quantidade $N_0$ de bactérias em um meio
+  favorável à sua reprodução, de modo que nele só se reproduzem por bipartição.
+
+  A sequência formada pela quantidade de bactérias nesse meio nos instantes 0, 20, 40, 60,
+  80 e 100 minutos é
+  \begin{alternativas}
+    \item $N_0,\ N_0^2,\ N_0^3,\ N_0^4,\ N_0^5,\ N_0^6$
+    \item $N_0,\ N_0^2,\ N_0^4,\ N_0^8,\ N_0^{16},\ N_0^{32}$
+    \item $N_0,\ 2N_0,\ 3N_0,\ 4N_0,\ 5N_0,\ 6N_0$
+    \item $N_0,\ 2N_0,\ 4N_0,\ 8N_0,\ 16N_0,\ 32N_0$
+    \item $N_0,\ 3N_0,\ 7N_0,\ 15N_0,\ 31N_0,\ 63N_0$
+  \end{alternativas}
+\tcblower
+  (D) A cada 20 minutos a quantidade dobra: PG de razão 2.
+\end{exercicio}
+
+% q6447 (figura redesenhada)
+\begin{exercicio}[Enem 2020]
+  O artista gráfico holandês Maurits Cornelius Escher criou belíssimas obras nas quais as
+  imagens se repetiam, com diferentes tamanhos, induzindo ao raciocínio de repetição infinita
+  das imagens. Inspirado por ele, um artista fez um rascunho de uma obra na qual propunha a
+  ideia de construção de uma sequência de infinitos quadrados, cada vez menores, uns sob os
+  outros, conforme indicado na figura.
+  \begin{center}
+    \begin{tikzpicture}[font=\sffamily\small, scale=2.4]
+      \draw[thick] (0,0) rectangle (1,1);
+      \node[above left] at (0,1) {$P$}; \node[above right] at (1,1) {$R$};
+      \node[left] at (0,0) {$T$}; \node[right] at (1,0) {$S$};
+      \draw[thick] (0.5,0) rectangle (1,-0.5);
+      \draw[thick] (0.75,-0.5) rectangle (1,-0.75);
+      \draw[thick] (0.875,-0.75) rectangle (1,-0.875);
+      \draw[thick] (0.9375,-0.875) rectangle (1,-0.9375);
+      \node at (0.97,-1.02) {$\vdots$};
+    \end{tikzpicture}
+  \end{center}
+  O quadrado $PRST$, com lado de medida 1, é o ponto de partida. O segundo quadrado é
+  construído sob ele tomando-se o ponto médio da base do quadrado anterior e criando-se um
+  novo quadrado, cujo lado corresponde à metade dessa base. Essa sequência de construção se
+  repete recursivamente.
+
+  Qual é a medida do lado do centésimo quadrado construído de acordo com esse padrão?
+  \begin{alternativas*}
+    \item $\left(\frac{1}{2}\right)^{100}$ \item $\left(\frac{1}{2}\right)^{99}$
+    \item $\left(\frac{1}{2}\right)^{97}$ \item $\left(\frac{1}{2}\right)^{-98}$
+    \item $\left(\frac{1}{2}\right)^{-99}$
+  \end{alternativas*}
+\tcblower
+  (B) PG com $a_1 = 1$ e $q = \frac12$: $a_{100} = \left(\frac12\right)^{99}$.
+\end{exercicio}
+
+% q6887
+\begin{exercicio}[Enem PPL 2023]
+  Em um pronto-socorro, um paciente ingeriu, à meia-noite, um comprimido que continha 800 mg
+  de uma medicação. O médico, ao liberar o paciente, informou que, caso ele voltasse a sentir
+  dores, deveria tomar outro comprimido daquele, no máximo três vezes, nas próximas 24 horas,
+  dependendo das recomendações da bula. Como o paciente voltou a sentir dores ao chegar em
+  casa, ainda na madrugada, decidiu seguir a orientação do médico e leu a bula do remédio.
+  O paciente verificou que, a cada 6 horas, a quantidade dessa medicação no organismo se
+  reduzia à metade da quantidade anterior. Observou também a recomendação de que a pessoa
+  deveria, preferencialmente, ingerir um novo comprimido quando a quantidade de medicação no
+  organismo estivesse compreendida entre 200 mg e 100 mg.
+
+  Seguindo as informações e recomendações da bula, em que período(s) do dia o paciente
+  deveria tomar novamente o remédio?
+  \begin{alternativas}
+    \item Um na mesma madrugada, um de manhã e mais um à tarde.
+    \item Dois pela manhã e mais um à tarde.
+    \item Um pela manhã, um à tarde e mais um à noite.
+    \item Apenas um à tarde.
+    \item Apenas um à noite.
+  \end{alternativas}
+\tcblower
+  (D) PG de razão $\frac12$ a cada 6\,h: 800 (0\,h), 400 (6\,h), 200 (12\,h), 100 (18\,h).
+  A janela de 200 a 100\,mg é das 12\,h às 18\,h: um comprimido à tarde.
+\end{exercicio}
+
+% q3006
+\begin{exercicio}[Noções da Matemática]
+  Determine as geratrizes das seguintes dízimas periódicas:
+  \begin{itens}(3)
+    \task $0{,}444\ldots$
+    \task $0{,}252525\ldots$
+    \task $0{,}125125125\ldots$
+  \end{itens}
+\tcblower
+  a) $\frac49$ \quad b) $\frac{25}{99}$ \quad c) $\frac{125}{999}$ \quad
+  (cada uma é uma PG infinita; por exemplo, $0{,}444\ldots = \frac{4/10}{1 - 1/10}$).
+\end{exercicio}
+
+% q2738
+\begin{exercicio}[Noções da Matemática]
+  Resolva a equação: $x + \dfrac{x}{4} + \dfrac{x}{16} + \dfrac{x}{64} + \ldots = 80$
+\tcblower
+  $\dfrac{x}{1 - 1/4} = \dfrac{4x}{3} = 80 \Rightarrow x = 60$.
+\end{exercicio}
+
+% q2739
+\begin{exercicio}[Noções da Matemática]
+  Um triângulo equilátero tem lado medindo 20. Ligando os pontos médios dos lados obtemos
+  outro triângulo equilátero. Ligando os pontos médios dos lados do novo triângulo, obtemos
+  um outro triângulo equilátero e, assim, vamos procedendo indefinidamente. Calcule a soma
+  dos perímetros de todos os triângulos assim construídos.
+\tcblower
+  Perímetros: $60, 30, 15, \ldots$ (PG de razão $\frac12$). Soma: $\frac{60}{1 - 1/2} = 120$.
+\end{exercicio}
+
+% q3566
+\begin{exercicio}[Noções da Matemática]
+  Calcule o limite indicado: $\displaystyle\lim_{x \to 2} 3^{\frac{x-1}{2x-1}}$.
+\tcblower
+  O expoente se aproxima de $\frac{2 - 1}{4 - 1} = \frac13$, logo o limite é $3^{1/3} = \sqrt[3]{3}$.
+\end{exercicio}
+
+% q3551
+\begin{exercicio}[Noções da Matemática]
+  Para a função $f(x) = \dfrac{x + 2}{x^2 + 2}$, calcule:
+  \begin{itens}(2)
+    \task $\displaystyle\lim_{x \to +\infty} f(x)$
+    \task $\displaystyle\lim_{x \to -\infty} f(x)$
+  \end{itens}
+\tcblower
+  a) $0$ \quad b) $0$ \quad (o denominador cresce muito mais rápido que o numerador:
+  $f(x) \approx \frac{x}{x^2} = \frac1x$ para $|x|$ grande).
+\end{exercicio}
+
+% q5771
+\begin{exercicio}[Noções da Matemática]
+  Calcule a taxa de variação da área $A$ de um círculo em relação ao seu raio $R$.
+\tcblower
+  $\dfrac{\pi(R + h)^2 - \pi R^2}{h} = 2\pi R + \pi h \xrightarrow{h \to 0} 2\pi R$
+  (o comprimento da circunferência!).
+\end{exercicio}
